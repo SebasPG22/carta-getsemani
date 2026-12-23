@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Navidad para Getsemaní </title>
-    <!-- Vista previa al compartir en WhatsApp, Telegram y redes -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un árbol para Getsemaní Peraza</title>
+
+  <!-- Vista previa al compartir en WhatsApp, Telegram y redes -->
   <meta name="description" content="Deja una bambalina y un buen deseo en el árbol 3D de Getsemaní. Los regalos son secretos y se abren el 25 de diciembre." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sebaspg22.github.io/carta-getsemani/" />
@@ -22,11 +23,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #0c1728;
-      --bg-mid: #172b47;
-      --bg-bot: #223854;
+      --bg-top: #0b1626;
+      --bg-mid: #162a45;
+      --bg-bot: #213753;
       --ink: #f7f4eb;
-      --muted: #c9d1de;
+      --muted: #c7d0dd;
       --card: #142033;
       --line: rgba(255, 255, 255, 0.16);
       --gold: #e8c36a;
@@ -44,44 +45,47 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     body {
-      min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 34%, rgba(232, 195, 106, 0.18) 0%, rgba(232, 195, 106, 0) 44%),
+        radial-gradient(circle at 50% 34%, rgba(232, 195, 106, 0.16) 0%, rgba(232, 195, 106, 0) 44%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
       color: var(--ink);
       font-family: 'Inter', sans-serif;
       display: flex;
       justify-content: center;
-      overflow-x: hidden;
       transition: background 0.4s ease, color 0.3s ease;
     }
 
-    .app {
+    .page-shell {
       width: 100%;
-      max-width: 500px;
+      max-width: 1120px;
       min-height: 100vh;
-      padding: 20px 20px 34px;
+      padding: 20px 20px 38px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      position: relative;
+      gap: 10px;
     }
 
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      position: relative;
+      gap: 10px;
       z-index: 2;
-      gap: 8px;
     }
 
     .eyebrow {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 23px;
+      font-size: 24px;
       color: var(--gold);
     }
 
@@ -96,15 +100,16 @@
       font-weight: 500;
       color: var(--ink);
       background: rgba(255, 255, 255, 0.08);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--line);
       backdrop-filter: blur(6px);
+      white-space: nowrap;
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.1);
@@ -115,28 +120,43 @@
       align-items: center;
       justify-content: center;
       backdrop-filter: blur(6px);
+      flex-shrink: 0;
+    }
+
+    /* Layout responsivo: vertical en móvil, 2 columnas en PC */
+    .main-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      flex: 1;
+      gap: 8px;
     }
 
     .title {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(35px, 9.6vw, 47px);
-      line-height: 1.04;
-      position: relative;
-      z-index: 2;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+      font-size: clamp(34px, 9.2vw, 56px);
+      line-height: 1.03;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.24);
     }
 
     body.theme-cream .title { text-shadow: none; }
 
+    .tree-col {
+      position: relative;
+      width: 100%;
+    }
+
     .canvas-wrap {
       position: relative;
       width: 100%;
-      height: 410px;
-      margin: 4px 0;
-      touch-action: none;
+      height: clamp(340px, 50vh, 480px);
+      /* Permite scroll vertical con el dedo y giro horizontal en 3D */
+      touch-action: pan-y;
       cursor: grab;
+      user-select: none;
     }
 
     .canvas-wrap:active { cursor: grabbing; }
@@ -148,7 +168,7 @@
       transform: translateX(-50%);
       font-size: 11px;
       color: var(--ink);
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.34);
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -158,25 +178,35 @@
     }
 
     body.theme-cream .canvas-hint {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.8);
       color: var(--muted);
       border-color: rgba(0, 0, 0, 0.08);
     }
 
+    .info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .desktop-title-wrap { display: none; }
+    .mobile-title-wrap { display: block; }
+
     .status-main {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(27px, 7.2vw, 34px);
-      line-height: 1.12;
+      font-size: clamp(27px, 7vw, 38px);
+      line-height: 1.1;
       font-weight: 500;
     }
 
     .status-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(24px, 6.4vw, 30px);
+      font-size: clamp(23px, 6vw, 31px);
       line-height: 1.15;
       color: var(--gold);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     body.theme-cream .status-sub { color: var(--muted); }
@@ -184,7 +214,7 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 9px;
     }
 
     .btn {
@@ -192,7 +222,7 @@
       border: 1px solid var(--gold);
       background: linear-gradient(135deg, #dfba5f 0%, #b98b2c 100%);
       color: #141820;
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
@@ -210,18 +240,18 @@
       backdrop-filter: blur(6px);
     }
 
-    body.theme-cream .btn-outline {
-      background: rgba(255, 255, 255, 0.72);
-    }
+    body.theme-cream .btn-outline { background: rgba(255, 255, 255, 0.72); }
 
     .footer-links {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
+      margin-top: 16px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
       font-size: 13px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .link-btn {
@@ -234,6 +264,22 @@
       font-family: 'Inter', sans-serif;
     }
 
+    /* Breakpoint profesional para PC / Tablets horizontales */
+    @media (min-width: 860px) {
+      .page-shell { padding: 28px 40px 44px; justify-content: center; }
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        align-items: center;
+        gap: 42px;
+      }
+      .mobile-title-wrap { display: none; }
+      .desktop-title-wrap { display: block; margin-bottom: 18px; }
+      .canvas-wrap { height: clamp(470px, 68vh, 620px); }
+      .info-col { max-width: 440px; }
+    }
+
+    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -244,6 +290,10 @@
       justify-content: center;
       z-index: 50;
       padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
     }
 
     .modal-backdrop.open { display: flex; }
@@ -409,36 +459,45 @@
   </style>
 </head>
 <body>
-  <div class="app">
-    <div>
-      <div class="top-bar">
-        <span class="eyebrow">Navidad 2026</span>
-        <div class="top-controls">
-          <span class="countdown" id="countdownText">Cargando...</span>
-          <button class="icon-btn" id="musicBtn" title="Música navideña">🔇</button>
+  <div class="page-shell">
+    <div class="top-bar">
+      <span class="eyebrow">Navidad 2026</span>
+      <div class="top-controls">
+        <span class="countdown" id="countdownText">Cargando...</span>
+        <button class="icon-btn" id="musicBtn" title="Música navideña">🔇</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="mobile-title-wrap">
+        <h1 class="title">Un árbol para<br />Getsemaní Peraza</h1>
+      </div>
+
+      <div class="tree-col">
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="canvas-hint">Arrastra a los lados para girar · Toca para música</div>
         </div>
       </div>
-      <h1 class="title">Un árbol para<br />Getsemaní Peraza</h1>
-    </div>
 
-    <div class="canvas-wrap" id="canvasWrap">
-      <div class="canvas-hint">Toca para música · Arrastra para girar</div>
-    </div>
+      <div class="info-col">
+        <div class="desktop-title-wrap">
+          <h1 class="title">Un árbol para<br />Getsemaní Peraza</h1>
+        </div>
 
-    <div>
-      <p class="status-main" id="statusMain">Todavía no hay regalos.</p>
-      <p class="status-sub" id="statusSub">Se abren el 25 de diciembre.</p>
+        <p class="status-main" id="statusMain">Todavía no hay regalos.</p>
+        <p class="status-sub" id="statusSub">Se abren el 25 de diciembre.</p>
 
-      <div class="actions">
-        <button class="btn" id="openSendBtn">Dejar regalo y deseo</button>
-        <button class="btn btn-outline" id="openDecorBtn">Decorar</button>
-        <button class="btn btn-outline" id="openMineBtn" style="display:none;">Ver mi envío</button>
-      </div>
+        <div class="actions">
+          <button class="btn" id="openSendBtn">Dejar regalo y deseo</button>
+          <button class="btn btn-outline" id="openDecorBtn">Decorar</button>
+          <button class="btn btn-outline" id="openMineBtn" style="display:none;">Ver mi envío</button>
+        </div>
 
-      <div class="footer-links">
-        <button class="link-btn" id="replayBtn">↻ Repetir entrada</button>
-        <button class="link-btn" id="shareBtn">Compartir</button>
-        <button class="link-btn" id="ownerBtn">🔒 Getsemaní</button>
+        <div class="footer-links">
+          <button class="link-btn" id="replayBtn">↻ Repetir entrada</button>
+          <button class="link-btn" id="shareBtn">Compartir</button>
+          <button class="link-btn" id="ownerBtn">🔒 Getsemaní</button>
+        </div>
       </div>
     </div>
   </div>
@@ -606,13 +665,12 @@
       snow: true
     };
 
-    // ===== CAJITA DE MÚSICA NAVIDEÑA (Web Audio API sin archivos externos) =====
+    // ===== CAJITA DE MÚSICA NAVIDEÑA =====
     let audioCtx = null;
     let musicPlaying = false;
     let musicTimer = null;
     let noteIndex = 0;
 
-    // Melodía suave estilo "We Wish You a Merry Christmas" (frecuencia Hz, duración beats)
     const MELODY = [
       [392, 1], [523.25, 1], [523.25, 0.5], [587.33, 0.5], [523.25, 0.5], [493.88, 0.5],
       [440, 1], [440, 1], [440, 1],
@@ -675,7 +733,6 @@
       if (musicPlaying) stopMusic(); else startMusic();
     };
 
-    // Inicia la música automáticamente en el primer toque en la pantalla
     const autoUnlockAudio = () => {
       if (!musicPlaying) startMusic();
       window.removeEventListener("pointerdown", autoUnlockAudio);
@@ -687,8 +744,8 @@
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-    camera.position.set(0, 2.35, 7.9);
-    camera.lookAt(0, 1.5, 0);
+    camera.position.set(0, 2.35, 8.1);
+    camera.lookAt(0, 1.55, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -716,11 +773,7 @@
     const treeGroup = new THREE.Group();
     scene.add(treeGroup);
 
-    // Subgrupo del abeto para animar el crecimiento de entrada
-    const abetoBody = new THREE.Group();
-    treeGroup.add(abetoBody);
-
-    // Base nevada circular
+    // Base nevada
     const baseMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.72 });
     const baseMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.68, 2.8, 0.24, 56), baseMat);
     baseMesh.position.y = -0.12;
@@ -735,14 +788,14 @@
     snowCap.position.y = 0.01;
     treeGroup.add(snowCap);
 
-    // Tronco
+    // Tronco (parte animada #0)
     const trunk = new THREE.Mesh(
       new THREE.CylinderGeometry(0.22, 0.29, 0.72, 18),
       new THREE.MeshStandardMaterial({ color: 0x4b311d, roughness: 0.9 })
     );
     trunk.position.y = 0.34;
     trunk.castShadow = true;
-    abetoBody.add(trunk);
+    treeGroup.add(trunk);
 
     const tierMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(decor.treeColor),
@@ -758,12 +811,14 @@
       { r: 0.54, h: 0.78, y: 3.14 }
     ];
 
+    const tierMeshes = [];
     tiers.forEach((t) => {
       const m = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 36), tierMat);
       m.position.y = t.y;
       m.castShadow = true;
       m.receiveShadow = true;
-      abetoBody.add(m);
+      treeGroup.add(m);
+      tierMeshes.push({ mesh: m, targetY: t.y });
     });
 
     function getSurfaceRadius(y) {
@@ -796,17 +851,17 @@
         color: 0xe6c15a, metalness: 0.85, roughness: 0.2, emissive: 0x5c4208, emissiveIntensity: 0.25
       })
     );
-    abetoBody.add(garlandMesh);
+    treeGroup.add(garlandMesh);
 
     const topperGroup = new THREE.Group();
     topperGroup.position.y = 3.62;
-    abetoBody.add(topperGroup);
+    treeGroup.add(topperGroup);
 
     const lightsGroup = new THREE.Group();
-    abetoBody.add(lightsGroup);
+    treeGroup.add(lightsGroup);
 
     const ornamentsGroup = new THREE.Group();
-    abetoBody.add(ornamentsGroup);
+    treeGroup.add(ornamentsGroup);
 
     const giftsGroup = new THREE.Group();
     treeGroup.add(giftsGroup);
@@ -965,17 +1020,56 @@
       return g;
     }
 
-    // Animación de caída con rebote de los regalos
+    // ===== ANIMACIÓN DE ENTRADA POR PARTES =====
+    let fallingParts = [];
+    let poppingOrbs = [];
     let fallingGifts = [];
-    let introProgress = 0;
+    let introTimer = 0;
 
     function triggerIntroAnimation() {
-      introProgress = 0;
-      abetoBody.scale.set(0.01, 0.01, 0.01);
+      introTimer = 0;
+      fallingParts = [];
+
+      // 1. Tronco cae primero
+      trunk.position.y = 4.2;
+      fallingParts.push({ mesh: trunk, targetY: 0.34, vy: 0, delay: 0.05, elapsed: 0, settled: false, tilt: 0.08 });
+
+      // 2. Cada nivel del abeto cae en orden de abajo hacia arriba
+      tierMeshes.forEach((tm, idx) => {
+        tm.mesh.position.y = tm.targetY + 4.5 + idx * 0.5;
+        tm.mesh.rotation.z = (idx % 2 === 0 ? 1 : -1) * 0.14;
+        fallingParts.push({
+          mesh: tm.mesh,
+          targetY: tm.targetY,
+          vy: 0,
+          delay: 0.28 + idx * 0.2,
+          elapsed: 0,
+          settled: false,
+          tilt: (idx % 2 === 0 ? 1 : -1) * 0.14
+        });
+      });
+
+      // 3. Guirnalda y luces aparecen luego de que se arma el árbol
+      garlandMesh.scale.set(0.01, 0.01, 0.01);
+      lightsGroup.visible = false;
+
+      // 4. Estrella cae al final sobre la punta
+      topperGroup.position.y = 7.4;
+      topperGroup.scale.set(0.85, 0.85, 0.85);
+      fallingParts.push({ mesh: topperGroup, targetY: 3.62, vy: 0, delay: 1.48, elapsed: 0, settled: false, tilt: 0 });
+
+      // 5. Bambalinas hacen "pop" una por una
+      poppingOrbs.forEach((po, idx) => {
+        po.mesh.scale.set(0.01, 0.01, 0.01);
+        po.delay = 1.62 + idx * 0.055;
+        po.progress = 0;
+      });
+
+      // 6. Regalos caen con rebote alrededor de la base
       fallingGifts.forEach((fg, idx) => {
-        fg.mesh.position.y = 5.5 + idx * 0.9;
+        fg.mesh.position.y = 5.4 + idx * 0.6;
         fg.vy = 0;
-        fg.delay = 0.35 + idx * 0.24;
+        fg.delay = 1.95 + idx * 0.18;
         fg.elapsed = 0;
         fg.settled = false;
       });
@@ -984,6 +1078,7 @@
     function rebuildOrnamentsAndGifts(shouldDrop = true) {
       ornamentsGroup.clear();
       giftsGroup.clear();
+      poppingOrbs = [];
       fallingGifts = [];
 
       const defaultPalette = ["#c0392b", "#d4a43f", "#e8b4bc", "#f5f3ea", "#c0392b", "#d4a43f", "#1e6f5c", "#3a6ea5", "#e8b4bc", "#d4a43f", "#c0392b", "#f5f3ea"];
@@ -1001,6 +1096,7 @@
         const bauble = createBauble(w.color || "#c0392b", size);
         bauble.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
         ornamentsGroup.add(bauble);
+        poppingOrbs.push({ mesh: bauble, delay: 1.62 + idx * 0.055, progress: shouldDrop ? 0 : 1 });
       });
 
       const giftList = allWishes.length
@@ -1018,14 +1114,14 @@
         const scale = w.photo ? 1.12 : 0.88 + (idx % 3) * 0.1;
         const ribbon = (w.color === "#d4a43f" || w.color === "#f5f3ea") ? 0xb5302a : 0xebd07a;
         const gift = makeGiftBox(w.color || "#b5302a", ribbon, scale);
-        gift.position.set(Math.cos(angle) * dist, shouldDrop ? 5.5 + idx * 0.8 : 0, Math.sin(angle) * dist);
+        gift.position.set(Math.cos(angle) * dist, shouldDrop ? 5.4 + idx * 0.6 : 0, Math.sin(angle) * dist);
         gift.rotation.y = -angle + 0.4;
         giftsGroup.add(gift);
 
         fallingGifts.push({
           mesh: gift,
           vy: 0,
-          delay: 0.35 + idx * 0.24,
+          delay: 1.95 + idx * 0.18,
           elapsed: 0,
           settled: !shouldDrop
         });
@@ -1061,24 +1157,26 @@
 
     document.getElementById("replayBtn").onclick = () => triggerIntroAnimation();
 
+    // Arrastre horizontal para girar 3D sin bloquear el scroll vertical de la página
     let isDragging = false;
     let lastX = 0;
     wrap.addEventListener("pointerdown", (e) => { isDragging = true; lastX = e.clientX; });
     window.addEventListener("pointerup", () => { isDragging = false; });
+    window.addEventListener("pointercancel", () => { isDragging = false; });
     window.addEventListener("pointermove", (e) => {
       if (!isDragging) return;
-      treeGroup.rotation.y += (e.clientX - lastX) * 0.012;
+      treeGroup.rotation.y += (e.clientX - lastX) * 0.011;
       lastX = e.clientX;
     });
 
-    window.addEventListener("resize", () => {
-      if (!wrap.clientWidth) return;
+    function handleResize() {
+      if (!wrap.clientWidth || !wrap.clientHeight) return;
       camera.aspect = wrap.clientWidth / wrap.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-    });
+    }
+    window.addEventListener("resize", handleResize);
 
-    // Función ease-out-back para crecimiento suave del abeto
     function easeOutBack(x) {
       const c1 = 1.70158;
       const c3 = c1 + 1;
@@ -1090,15 +1188,44 @@
       requestAnimationFrame(animate);
       const dt = 0.016;
       tClock += dt;
+      introTimer += dt;
 
-      // Animación de crecimiento del abeto al entrar
-      if (introProgress < 1) {
-        introProgress = Math.min(1, introProgress + dt * 1.35);
-        const s = Math.max(0.01, easeOutBack(introProgress));
-        abetoBody.scale.set(s, s, s);
+      // Caída de tronco, niveles del abeto y estrella
+      fallingParts.forEach((p) => {
+        if (p.settled) return;
+        p.elapsed += dt;
+        if (p.elapsed < p.delay) return;
+        p.vy -= 21 * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.rotation.z *= 0.86;
+        if (p.mesh.position.y <= p.targetY) {
+          p.mesh.position.y = p.targetY;
+          if (Math.abs(p.vy) > 1.35) {
+            p.vy = -p.vy * 0.32;
+          } else {
+            p.vy = 0;
+            p.mesh.rotation.z = 0;
+            p.settled = true;
+          }
+        }
+      });
+
+      // Guirnalda y luces aparecen cuando los niveles del abeto ya cayeron
+      if (introTimer > 1.38) {
+        const gs = Math.min(1, (introTimer - 1.38) * 2.8);
+        garlandMesh.scale.set(gs, gs, gs);
+        lightsGroup.visible = true;
       }
 
-      // Animación de caída con rebote de cada caja de regalo
+      // Pop elástico de bambalinas
+      poppingOrbs.forEach((po) => {
+        if (po.progress >= 1 || introTimer < po.delay) return;
+        po.progress = Math.min(1, po.progress + dt * 3.8);
+        const s = Math.max(0.01, easeOutBack(po.progress));
+        po.mesh.scale.set(s, s, s);
+      });
+
+      // Caída con rebote de regalos
       fallingGifts.forEach((fg) => {
         if (fg.settled) return;
         fg.elapsed += dt;
