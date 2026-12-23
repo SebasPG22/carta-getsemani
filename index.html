@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>El árbol de Getsemaní Peraza</title>
+  <title>Navidad para Getsemaní Peraza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #0f1b2d;
-      --bg-mid: #1a2d47;
-      --bg-bot: #273e5c;
+      --bg-top: #0c1728;
+      --bg-mid: #172b47;
+      --bg-bot: #223854;
       --ink: #f7f4eb;
       --muted: #c9d1de;
-      --card: #162235;
+      --card: #142033;
       --line: rgba(255, 255, 255, 0.16);
       --gold: #e8c36a;
     }
@@ -34,7 +34,7 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 34%, rgba(232, 195, 106, 0.16) 0%, rgba(232, 195, 106, 0) 42%),
+        radial-gradient(circle at 50% 34%, rgba(232, 195, 106, 0.18) 0%, rgba(232, 195, 106, 0) 44%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
       color: var(--ink);
       font-family: 'Inter', sans-serif;
@@ -48,7 +48,7 @@
       width: 100%;
       max-width: 500px;
       min-height: 100vh;
-      padding: 22px 20px 34px;
+      padding: 20px 20px 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -58,27 +58,49 @@
     .top-bar {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       margin-bottom: 8px;
       position: relative;
       z-index: 2;
+      gap: 8px;
     }
 
     .eyebrow {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 25px;
+      font-size: 23px;
       color: var(--gold);
     }
 
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .countdown {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--ink);
       background: rgba(255, 255, 255, 0.08);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ink);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       backdrop-filter: blur(6px);
     }
 
@@ -86,11 +108,11 @@
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(36px, 9.8vw, 48px);
+      font-size: clamp(35px, 9.6vw, 47px);
       line-height: 1.04;
       position: relative;
       z-index: 2;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
     }
 
     body.theme-cream .title { text-shadow: none; }
@@ -113,7 +135,7 @@
       transform: translateX(-50%);
       font-size: 11px;
       color: var(--ink);
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -138,7 +160,7 @@
     .status-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(25px, 6.6vw, 31px);
+      font-size: clamp(24px, 6.4vw, 30px);
       line-height: 1.15;
       color: var(--gold);
       margin-bottom: 14px;
@@ -155,7 +177,7 @@
     .btn {
       flex: 1 1 auto;
       border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #d7af52 0%, #b98b2c 100%);
+      background: linear-gradient(135deg, #dfba5f 0%, #b98b2c 100%);
       color: #141820;
       padding: 12px 16px;
       border-radius: 999px;
@@ -163,7 +185,7 @@
       font-weight: 600;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .btn-outline {
@@ -202,7 +224,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 13, 22, 0.62);
+      background: rgba(8, 13, 22, 0.64);
       backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
@@ -278,18 +300,11 @@
 
     body.theme-cream input[type="text"],
     body.theme-cream input[type="password"],
-    body.theme-cream textarea {
-      background: #fff;
-    }
+    body.theme-cream textarea { background: #fff; }
 
     textarea { min-height: 100px; resize: vertical; }
 
-    .color-picker {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 4px 0;
-    }
+    .color-picker { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0; }
 
     .color-dot {
       width: 34px;
@@ -300,16 +315,9 @@
       box-shadow: inset 0 -3px 6px rgba(0,0,0,0.22);
     }
 
-    .color-dot.active {
-      border-color: var(--gold);
-      transform: scale(1.12);
-    }
+    .color-dot.active { border-color: var(--gold); transform: scale(1.12); }
 
-    .chip-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .chip {
       border: 1px solid var(--line);
@@ -321,12 +329,7 @@
       cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--gold);
-      color: #141820;
-      border-color: var(--gold);
-      font-weight: 600;
-    }
+    .chip.active { background: var(--gold); color: #141820; border-color: var(--gold); font-weight: 600; }
 
     .file-input {
       width: 100%;
@@ -374,12 +377,7 @@
       border: 1px solid rgba(255,255,255,0.4);
     }
 
-    .note {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-top: 6px;
-    }
+    .note { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
 
     .toast {
       position: fixed;
@@ -401,14 +399,17 @@
   <div class="app">
     <div>
       <div class="top-bar">
-        <span class="eyebrow">Abeto de Navidad</span>
-        <span class="countdown" id="countdownText">Cargando...</span>
+        <span class="eyebrow">Navidad 2026</span>
+        <div class="top-controls">
+          <span class="countdown" id="countdownText">Cargando...</span>
+          <button class="icon-btn" id="musicBtn" title="Música navideña">🔇</button>
+        </div>
       </div>
-      <h1 class="title">El árbol de<br />Getsemaní Peraza</h1>
+      <h1 class="title">Un árbol para<br />Getsemaní Peraza</h1>
     </div>
 
     <div class="canvas-wrap" id="canvasWrap">
-      <div class="canvas-hint">Arrastra para girar el árbol 360°</div>
+      <div class="canvas-hint">Toca para música · Arrastra para girar</div>
     </div>
 
     <div>
@@ -422,8 +423,9 @@
       </div>
 
       <div class="footer-links">
-        <button class="link-btn" id="shareBtn">Compartir árbol</button>
-        <button class="link-btn" id="ownerBtn">🔒 Soy Getsemaní</button>
+        <button class="link-btn" id="replayBtn">↻ Repetir entrada</button>
+        <button class="link-btn" id="shareBtn">Compartir</button>
+        <button class="link-btn" id="ownerBtn">🔒 Getsemaní</button>
       </div>
     </div>
   </div>
@@ -435,7 +437,7 @@
         <h2 class="modal-title">Deja tu regalo</h2>
         <button class="close-btn" data-close="sendModal">&times;</button>
       </div>
-      <p class="note">Tu bambalina y caja de regalo aparecerán en el árbol 3D ahora mismo, pero tu mensaje y foto serán secretos hasta el 25 de diciembre.</p>
+      <p class="note">Tu bambalina y caja de regalo caerán bajo el árbol 3D ahora mismo, pero tu mensaje y foto serán secretos hasta el 25 de diciembre.</p>
 
       <label for="senderName">Tu nombre</label>
       <input type="text" id="senderName" placeholder="Ej. Sofía, tu prima..." maxlength="50" />
@@ -505,8 +507,6 @@
         <button type="button" class="chip" id="toggleSpinBtn">Giro: Sí</button>
         <button type="button" class="chip" id="toggleSnowBtn">Nieve: Sí</button>
       </div>
-
-      <p class="note">Tu diseño se aplica en vivo y se guarda automáticamente en Firebase para todos.</p>
     </div>
   </div>
 
@@ -593,6 +593,82 @@
       snow: true
     };
 
+    // ===== CAJITA DE MÚSICA NAVIDEÑA (Web Audio API sin archivos externos) =====
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    // Melodía suave estilo "We Wish You a Merry Christmas" (frecuencia Hz, duración beats)
+    const MELODY = [
+      [392, 1], [523.25, 1], [523.25, 0.5], [587.33, 0.5], [523.25, 0.5], [493.88, 0.5],
+      [440, 1], [440, 1], [440, 1],
+      [587.33, 1], [587.33, 0.5], [659.25, 0.5], [587.33, 0.5], [523.25, 0.5],
+      [493.88, 1], [392, 1], [392, 1],
+      [659.25, 1], [659.25, 0.5], [698.46, 0.5], [659.25, 0.5], [587.33, 0.5],
+      [523.25, 1], [440, 1], [392, 0.5], [392, 0.5],
+      [440, 1], [587.33, 1], [493.88, 1],
+      [523.25, 2], [0, 1]
+    ];
+
+    function playBell(freq, dur) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      overtone.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      overtone.frequency.setValueAtTime(freq * 2, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.15);
+      osc.connect(gain);
+      overtone.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + dur * 1.2);
+      overtone.stop(now + dur * 1.2);
+    }
+
+    function scheduleNextNote() {
+      if (!musicPlaying) return;
+      const [freq, beats] = MELODY[noteIndex % MELODY.length];
+      const dur = beats * 0.48;
+      playBell(freq, dur);
+      noteIndex++;
+      musicTimer = setTimeout(scheduleNextNote, dur * 1000);
+    }
+
+    function startMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (musicPlaying) return;
+      musicPlaying = true;
+      document.getElementById("musicBtn").textContent = "🔊";
+      scheduleNextNote();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearTimeout(musicTimer);
+      document.getElementById("musicBtn").textContent = "🔇";
+    }
+
+    document.getElementById("musicBtn").onclick = (e) => {
+      e.stopPropagation();
+      if (musicPlaying) stopMusic(); else startMusic();
+    };
+
+    // Inicia la música automáticamente en el primer toque en la pantalla
+    const autoUnlockAudio = () => {
+      if (!musicPlaying) startMusic();
+      window.removeEventListener("pointerdown", autoUnlockAudio);
+    };
+    window.addEventListener("pointerdown", autoUnlockAudio, { once: true });
+
     // ===== ESCENA 3D =====
     const wrap = document.getElementById("canvasWrap");
     const scene = new THREE.Scene();
@@ -614,8 +690,6 @@
     const keyLight = new THREE.DirectionalLight(0xfff1d0, 1.15);
     keyLight.position.set(4, 7.5, 5);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
     scene.add(keyLight);
 
     const rimLight = new THREE.DirectionalLight(0x9bc4ff, 0.55);
@@ -629,7 +703,11 @@
     const treeGroup = new THREE.Group();
     scene.add(treeGroup);
 
-    // Base nevada circular con borde suave
+    // Subgrupo del abeto para animar el crecimiento de entrada
+    const abetoBody = new THREE.Group();
+    treeGroup.add(abetoBody);
+
+    // Base nevada circular
     const baseMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.72 });
     const baseMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.68, 2.8, 0.24, 56), baseMat);
     baseMesh.position.y = -0.12;
@@ -651,9 +729,8 @@
     );
     trunk.position.y = 0.34;
     trunk.castShadow = true;
-    treeGroup.add(trunk);
+    abetoBody.add(trunk);
 
-    // Geometría de cada nivel del abeto
     const tierMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(decor.treeColor),
       roughness: 0.62,
@@ -673,10 +750,9 @@
       m.position.y = t.y;
       m.castShadow = true;
       m.receiveShadow = true;
-      treeGroup.add(m);
+      abetoBody.add(m);
     });
 
-    // Función para calcular el radio exacto de la superficie del abeto a una altura Y
     function getSurfaceRadius(y) {
       let best = 0.45;
       tiers.forEach((t) => {
@@ -691,7 +767,7 @@
       return best;
     }
 
-    // Guirnalda dorada en espiral alrededor del árbol
+    // Guirnalda dorada en espiral
     const garlandPts = [];
     for (let i = 0; i <= 90; i++) {
       const u = i / 90;
@@ -707,17 +783,17 @@
         color: 0xe6c15a, metalness: 0.85, roughness: 0.2, emissive: 0x5c4208, emissiveIntensity: 0.25
       })
     );
-    treeGroup.add(garlandMesh);
+    abetoBody.add(garlandMesh);
 
     const topperGroup = new THREE.Group();
     topperGroup.position.y = 3.62;
-    treeGroup.add(topperGroup);
+    abetoBody.add(topperGroup);
 
     const lightsGroup = new THREE.Group();
-    treeGroup.add(lightsGroup);
+    abetoBody.add(lightsGroup);
 
     const ornamentsGroup = new THREE.Group();
-    treeGroup.add(ornamentsGroup);
+    abetoBody.add(ornamentsGroup);
 
     const giftsGroup = new THREE.Group();
     treeGroup.add(giftsGroup);
@@ -754,7 +830,6 @@
     );
     scene.add(snowPoints);
 
-    // Estrella 3D de 5 puntas
     function createStarGeometry(outerR = 0.30, innerR = 0.13, depth = 0.09) {
       const shape = new THREE.Shape();
       for (let i = 0; i < 10; i++) {
@@ -776,8 +851,7 @@
         const mat = new THREE.MeshStandardMaterial({
           color: 0xf0c95c, metalness: 0.85, roughness: 0.18, emissive: 0x8f6610, emissiveIntensity: 0.55
         });
-        const star = new THREE.Mesh(createStarGeometry(), mat);
-        topperGroup.add(star);
+        topperGroup.add(new THREE.Mesh(createStarGeometry(), mat));
       } else if (decor.topper === "bow") {
         const mat = new THREE.MeshStandardMaterial({ color: 0xb5302a, roughness: 0.4 });
         const left = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.055, 14, 24), mat);
@@ -823,33 +897,24 @@
       }
     }
 
-    // Bambalina (esfera) detallada con casquillo metálico y arito
     function createBauble(colorHex, size = 0.115) {
       const g = new THREE.Group();
       const ball = new THREE.Mesh(
         new THREE.SphereGeometry(size, 24, 24),
         new THREE.MeshStandardMaterial({
-          color: colorHex,
-          metalness: 0.55,
-          roughness: 0.16,
-          emissive: colorHex,
-          emissiveIntensity: 0.08
+          color: colorHex, metalness: 0.55, roughness: 0.16, emissive: colorHex, emissiveIntensity: 0.08
         })
       );
       ball.castShadow = true;
-
       const goldMat = new THREE.MeshStandardMaterial({ color: 0xebd07a, metalness: 0.9, roughness: 0.2 });
       const cap = new THREE.Mesh(new THREE.CylinderGeometry(size * 0.3, size * 0.36, size * 0.32, 12), goldMat);
       cap.position.y = size * 0.95;
-
       const ring = new THREE.Mesh(new THREE.TorusGeometry(size * 0.22, size * 0.05, 8, 16), goldMat);
       ring.position.y = size * 1.18;
-
       g.add(ball, cap, ring);
       return g;
     }
 
-    // Caja de regalo 3D con tapa sobresaliente, listones y moño doble
     function makeGiftBox(colorHex, ribbonHex = 0xe8c36a, scale = 1) {
       const g = new THREE.Group();
       const w = 0.44 * scale;
@@ -873,7 +938,6 @@
       const r2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.17, h * 1.1, d * 1.09), ribMat);
       r2.position.y = h * 0.56;
 
-      // Moño 3D arriba
       const bowLeft = new THREE.Mesh(new THREE.TorusGeometry(w * 0.16, w * 0.045, 10, 20), ribMat);
       bowLeft.position.set(-w * 0.12, h * 1.16, 0);
       bowLeft.rotation.y = Math.PI / 5;
@@ -888,11 +952,27 @@
       return g;
     }
 
-    function rebuildOrnamentsAndGifts() {
+    // Animación de caída con rebote de los regalos
+    let fallingGifts = [];
+    let introProgress = 0;
+
+    function triggerIntroAnimation() {
+      introProgress = 0;
+      abetoBody.scale.set(0.01, 0.01, 0.01);
+      fallingGifts.forEach((fg, idx) => {
+        fg.mesh.position.y = 5.5 + idx * 0.9;
+        fg.vy = 0;
+        fg.delay = 0.35 + idx * 0.24;
+        fg.elapsed = 0;
+        fg.settled = false;
+      });
+    }
+
+    function rebuildOrnamentsAndGifts(shouldDrop = true) {
       ornamentsGroup.clear();
       giftsGroup.clear();
+      fallingGifts = [];
 
-      // Si hay pocos deseos, añadimos bambalinas base para que el árbol siempre luzca hermoso
       const defaultPalette = ["#c0392b", "#d4a43f", "#e8b4bc", "#f5f3ea", "#c0392b", "#d4a43f", "#1e6f5c", "#3a6ea5", "#e8b4bc", "#d4a43f", "#c0392b", "#f5f3ea"];
       const ornamentsData = allWishes.length >= 12
         ? allWishes
@@ -910,15 +990,13 @@
         ornamentsGroup.add(bauble);
       });
 
-      // Regalos bien acomodados bajo el árbol
       const giftList = allWishes.length
         ? allWishes.slice(0, 10)
         : [
             { color: "#b5302a", photo: true },
             { color: "#d4a43f" },
             { color: "#1e6f5c" },
-            { color: "#e8b4bc" },
-            { color: "#3a6ea5" }
+            { color: "#e8b4bc" }
           ];
 
       giftList.forEach((w, idx) => {
@@ -927,9 +1005,17 @@
         const scale = w.photo ? 1.12 : 0.88 + (idx % 3) * 0.1;
         const ribbon = (w.color === "#d4a43f" || w.color === "#f5f3ea") ? 0xb5302a : 0xebd07a;
         const gift = makeGiftBox(w.color || "#b5302a", ribbon, scale);
-        gift.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist);
+        gift.position.set(Math.cos(angle) * dist, shouldDrop ? 5.5 + idx * 0.8 : 0, Math.sin(angle) * dist);
         gift.rotation.y = -angle + 0.4;
         giftsGroup.add(gift);
+
+        fallingGifts.push({
+          mesh: gift,
+          vy: 0,
+          delay: 0.35 + idx * 0.24,
+          elapsed: 0,
+          settled: !shouldDrop
+        });
       });
     }
 
@@ -946,18 +1032,10 @@
     }
 
     function syncDecorUI() {
-      document.querySelectorAll("#themePicker .chip").forEach((b) => {
-        b.classList.toggle("active", b.dataset.theme === decor.theme);
-      });
-      document.querySelectorAll("#treeColorPicker .color-dot").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tree.toLowerCase() === decor.treeColor.toLowerCase());
-      });
-      document.querySelectorAll("#lightStylePicker .chip").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lights === decor.lights);
-      });
-      document.querySelectorAll("#topperPicker .chip").forEach((b) => {
-        b.classList.toggle("active", b.dataset.topper === decor.topper);
-      });
+      document.querySelectorAll("#themePicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.theme === decor.theme));
+      document.querySelectorAll("#treeColorPicker .color-dot").forEach((b) => b.classList.toggle("active", b.dataset.tree.toLowerCase() === decor.treeColor.toLowerCase()));
+      document.querySelectorAll("#lightStylePicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.lights === decor.lights));
+      document.querySelectorAll("#topperPicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.topper === decor.topper));
       document.getElementById("toggleSpinBtn").textContent = `Giro: ${decor.spin ? "Sí" : "No"}`;
       document.getElementById("toggleSpinBtn").classList.toggle("active", decor.spin);
       document.getElementById("toggleSnowBtn").textContent = `Nieve: ${decor.snow ? "Sí" : "No"}`;
@@ -965,7 +1043,10 @@
     }
 
     applyDecor();
-    rebuildOrnamentsAndGifts();
+    rebuildOrnamentsAndGifts(true);
+    triggerIntroAnimation();
+
+    document.getElementById("replayBtn").onclick = () => triggerIntroAnimation();
 
     let isDragging = false;
     let lastX = 0;
@@ -984,10 +1065,44 @@
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     });
 
+    // Función ease-out-back para crecimiento suave del abeto
+    function easeOutBack(x) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+
     let tClock = 0;
     function animate() {
       requestAnimationFrame(animate);
-      tClock += 0.016;
+      const dt = 0.016;
+      tClock += dt;
+
+      // Animación de crecimiento del abeto al entrar
+      if (introProgress < 1) {
+        introProgress = Math.min(1, introProgress + dt * 1.35);
+        const s = Math.max(0.01, easeOutBack(introProgress));
+        abetoBody.scale.set(s, s, s);
+      }
+
+      // Animación de caída con rebote de cada caja de regalo
+      fallingGifts.forEach((fg) => {
+        if (fg.settled) return;
+        fg.elapsed += dt;
+        if (fg.elapsed < fg.delay) return;
+        fg.vy -= 18 * dt;
+        fg.mesh.position.y += fg.vy * dt;
+        if (fg.mesh.position.y <= 0) {
+          fg.mesh.position.y = 0;
+          if (Math.abs(fg.vy) > 1.2) {
+            fg.vy = -fg.vy * 0.36;
+          } else {
+            fg.vy = 0;
+            fg.settled = true;
+          }
+        }
+      });
+
       if (decor.spin && !isDragging) treeGroup.rotation.y += 0.0042;
       topperGroup.rotation.y += 0.016;
       lightMats.forEach((m, i) => {
@@ -1021,9 +1136,7 @@
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
-      el.textContent = d > 0
-        ? `Falta${d === 1 ? "" : "n"} ${d} día${d === 1 ? "" : "s"} y ${h} h`
-        : `Faltan ${h} h y ${m} min`;
+      el.textContent = d > 0 ? `${d}d ${h}h` : `${h}h ${m}m`;
     }
     setInterval(updateCountdown, 30000);
     updateCountdown();
@@ -1095,7 +1208,7 @@
 
     document.getElementById("shareBtn").onclick = async () => {
       if (navigator.share) {
-        try { await navigator.share({ title: "El árbol de Getsemaní Peraza", url: location.href }); return; } catch {}
+        try { await navigator.share({ title: "Un árbol para Getsemaní Peraza", url: location.href }); return; } catch {}
       }
       await navigator.clipboard.writeText(location.href);
       showToast("Enlace copiado ✨");
@@ -1105,18 +1218,10 @@
       try { await setDoc(doc(db, "config", "arbol"), decor); } catch {}
     }
 
-    document.querySelectorAll("#themePicker .chip").forEach((b) => {
-      b.onclick = () => { decor.theme = b.dataset.theme; applyDecor(); saveDecorRemote(); };
-    });
-    document.querySelectorAll("#treeColorPicker .color-dot").forEach((b) => {
-      b.onclick = () => { decor.treeColor = b.dataset.tree; applyDecor(); saveDecorRemote(); };
-    });
-    document.querySelectorAll("#lightStylePicker .chip").forEach((b) => {
-      b.onclick = () => { decor.lights = b.dataset.lights; applyDecor(); saveDecorRemote(); };
-    });
-    document.querySelectorAll("#topperPicker .chip").forEach((b) => {
-      b.onclick = () => { decor.topper = b.dataset.topper; applyDecor(); saveDecorRemote(); };
-    });
+    document.querySelectorAll("#themePicker .chip").forEach((b) => { b.onclick = () => { decor.theme = b.dataset.theme; applyDecor(); saveDecorRemote(); }; });
+    document.querySelectorAll("#treeColorPicker .color-dot").forEach((b) => { b.onclick = () => { decor.treeColor = b.dataset.tree; applyDecor(); saveDecorRemote(); }; });
+    document.querySelectorAll("#lightStylePicker .chip").forEach((b) => { b.onclick = () => { decor.lights = b.dataset.lights; applyDecor(); saveDecorRemote(); }; });
+    document.querySelectorAll("#topperPicker .chip").forEach((b) => { b.onclick = () => { decor.topper = b.dataset.topper; applyDecor(); saveDecorRemote(); }; });
     document.getElementById("toggleSpinBtn").onclick = () => { decor.spin = !decor.spin; applyDecor(); saveDecorRemote(); };
     document.getElementById("toggleSnowBtn").onclick = () => { decor.snow = !decor.snow; applyDecor(); saveDecorRemote(); };
 
@@ -1137,10 +1242,10 @@
         const img = new Image();
         img.onload = () => {
           const c = document.createElement("canvas");
-          const s = Math.min(1, 700 / img.width);
+          const s = Math.min(1, 560 / img.width);
           c.width = img.width * s; c.height = img.height * s;
           c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          photoBase64 = c.toDataURL("image/jpeg", 0.72);
+          photoBase64 = c.toDataURL("image/jpeg", 0.62);
           preview.src = photoBase64;
           preview.style.display = "block";
         };
@@ -1165,7 +1270,7 @@
         document.getElementById("photoPreview").style.display = "none";
         photoBase64 = "";
         closeModal("sendModal");
-        showToast("¡Tu regalo ya está bajo el árbol! 🎁");
+        showToast("¡Tu regalo cayó bajo el árbol! 🎁");
       } catch (err) {
         showToast("Error al guardar en Firebase");
       } finally {
@@ -1184,10 +1289,12 @@
       }
     };
 
+    let firstLoad = true;
     onSnapshot(query(collection(db, "deseos"), orderBy("createdAt", "asc")), (snap) => {
       allWishes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       updateStatusText();
-      rebuildOrnamentsAndGifts();
+      rebuildOrnamentsAndGifts(true);
+      if (firstLoad) { firstLoad = false; triggerIntroAnimation(); }
       if (document.getElementById("ownerModal").classList.contains("open")) renderOwnerView();
     });
 
