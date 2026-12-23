@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi árbol de Navidad </title>
+  <title>Mi árbol de Regalos de Navidad</title>
 
-  <!-- Vista previa al compartir en WhatsApp, Telegram y redes -->
+  <!-- Vista previa al compartir -->
   <meta name="description" content="Deja una bambalina y un buen deseo en el árbol 3D de Getsemaní. Los regalos son secretos y se abren el 25 de diciembre." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sebaspg22.github.io/carta-getsemani/" />
@@ -23,28 +23,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #f2f1ec;
-      --bg-mid: #ecebe5;
-      --bg-bot: #e3e2db;
-      --ink: #1f221f;
-      --muted: #5a5d57;
-      --card: #fafaf6;
-      --line: #d6d6cd;
-      --accent: #1c2c1f;
-      --accent-ink: #f7f6f0;
-      --gold: #c99c3c;
+      --bg-top: #091322;
+      --bg-mid: #132540;
+      --bg-bot: #1f3654;
+      --ink: #f7f4eb;
+      --muted: #c7d1df;
+      --card: #132033;
+      --line: rgba(255, 255, 255, 0.16);
+      --gold: #e8c36a;
     }
 
-    body.theme-night {
-      --bg-top: #0b1626;
-      --bg-mid: #152842;
-      --bg-bot: #1f3450;
-      --ink: #f7f4eb;
-      --muted: #c7d0dd;
-      --card: #142033;
-      --line: rgba(255, 255, 255, 0.16);
-      --accent: #dfb95b;
-      --accent-ink: #141820;
+    body.theme-cream {
+      --bg-top: #f4f3ec;
+      --bg-mid: #ecebe2;
+      --bg-bot: #deddd2;
+      --ink: #222320;
+      --muted: #5a5b55;
+      --card: #fafaf6;
+      --line: #d9d9d0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,7 +54,10 @@
     }
 
     body {
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bot) 100%);
+      background:
+        radial-gradient(circle at 50% 34%, rgba(232, 195, 106, 0.22) 0%, rgba(232, 195, 106, 0) 42%),
+        radial-gradient(circle at 80% 14%, rgba(180, 210, 255, 0.14) 0%, rgba(180, 210, 255, 0) 30%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
       color: var(--ink);
       font-family: 'Inter', sans-serif;
       display: flex;
@@ -70,7 +69,7 @@
       width: 100%;
       max-width: 1120px;
       min-height: 100vh;
-      padding: 18px 20px 36px;
+      padding: 18px 20px 38px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -84,12 +83,11 @@
       z-index: 2;
     }
 
-    .brand {
+    .eyebrow {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 26px;
-      font-weight: 500;
-      color: var(--ink);
+      font-size: 25px;
+      color: var(--gold);
     }
 
     .top-controls {
@@ -102,34 +100,28 @@
       font-size: 12px;
       font-weight: 500;
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.1);
       padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--line);
+      backdrop-filter: blur(6px);
       white-space: nowrap;
     }
 
-    body.theme-night .countdown {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.12);
       color: var(--ink);
       font-size: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      backdrop-filter: blur(6px);
       flex-shrink: 0;
-    }
-
-    body.theme-night .icon-btn {
-      background: rgba(255, 255, 255, 0.1);
     }
 
     .main-grid {
@@ -139,10 +131,24 @@
       gap: 6px;
     }
 
+    .mobile-title-wrap { display: block; }
+    .desktop-title-wrap { display: none; }
+
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(35px, 9.4vw, 54px);
+      line-height: 1.03;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    body.theme-cream .title { text-shadow: none; }
+
     .canvas-wrap {
       position: relative;
       width: 100%;
-      height: clamp(335px, 48vh, 460px);
+      height: clamp(345px, 50vh, 490px);
       touch-action: pan-y;
       cursor: grab;
       user-select: none;
@@ -152,51 +158,50 @@
 
     .canvas-hint {
       position: absolute;
-      bottom: 6px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 11px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.72);
-      padding: 4px 11px;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.36);
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       pointer-events: none;
+      backdrop-filter: blur(6px);
       white-space: nowrap;
     }
 
-    body.theme-night .canvas-hint {
-      background: rgba(0, 0, 0, 0.35);
-      color: var(--ink);
-    }
-
-    .title {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(36px, 9.6vw, 52px);
-      line-height: 1.03;
-      letter-spacing: -0.01em;
-    }
-
-    .subtitle-date {
-      font-size: 13px;
+    body.theme-cream .canvas-hint {
+      background: rgba(255, 255, 255, 0.8);
       color: var(--muted);
-      margin-top: 6px;
-      margin-bottom: 14px;
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
     }
 
     .status-main {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 2px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(27px, 7vw, 37px);
+      line-height: 1.1;
+      font-weight: 500;
     }
 
     .status-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(23px, 6vw, 30px);
+      line-height: 1.15;
+      color: var(--gold);
+      margin-bottom: 12px;
     }
+
+    body.theme-cream .status-sub { color: var(--muted); }
 
     .actions {
       display: flex;
@@ -206,23 +211,28 @@
 
     .btn {
       flex: 1 1 auto;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-      padding: 13px 20px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #e1bc61 0%, #b98b2c 100%);
+      color: #141820;
+      padding: 13px 18px;
       border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.1);
       color: var(--ink);
       border: 1px solid var(--line);
       font-weight: 500;
+      box-shadow: none;
+      backdrop-filter: blur(6px);
     }
+
+    body.theme-cream .btn-outline { background: rgba(255, 255, 255, 0.72); }
 
     .footer-links {
       display: flex;
@@ -232,7 +242,7 @@
       padding-top: 12px;
       border-top: 1px solid var(--line);
       font-size: 13px;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -247,14 +257,16 @@
     }
 
     @media (min-width: 860px) {
-      .page-shell { padding: 28px 44px 44px; justify-content: center; }
+      .page-shell { padding: 28px 42px 44px; justify-content: center; }
       .main-grid {
         display: grid;
         grid-template-columns: 1.15fr 0.85fr;
         align-items: center;
         gap: 44px;
       }
-      .canvas-wrap { height: clamp(460px, 68vh, 610px); }
+      .mobile-title-wrap { display: none; }
+      .desktop-title-wrap { display: block; margin-bottom: 18px; }
+      .canvas-wrap { height: clamp(470px, 68vh, 620px); }
       .info-col { max-width: 440px; }
     }
 
@@ -262,8 +274,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 18, 16, 0.52);
-      backdrop-filter: blur(5px);
+      background: rgba(8, 13, 22, 0.66);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -287,7 +299,7 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 20px 18px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.44);
     }
 
     .modal-head {
@@ -302,7 +314,10 @@
       font-style: italic;
       font-size: 27px;
       font-weight: 600;
+      color: var(--gold);
     }
+
+    body.theme-cream .modal-title { color: var(--ink); }
 
     .close-btn {
       width: 34px;
@@ -328,7 +343,7 @@
     textarea {
       width: 100%;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 11px 13px;
       font-size: 15px;
@@ -337,11 +352,9 @@
       outline: none;
     }
 
-    body.theme-night input[type="text"],
-    body.theme-night input[type="password"],
-    body.theme-night textarea {
-      background: rgba(255, 255, 255, 0.08);
-    }
+    body.theme-cream input[type="text"],
+    body.theme-cream input[type="password"],
+    body.theme-cream textarea { background: #fff; }
 
     textarea { min-height: 100px; resize: vertical; }
 
@@ -353,16 +366,16 @@
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
-      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.18);
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.22);
     }
 
-    .color-dot.active { border-color: var(--ink); transform: scale(1.12); }
+    .color-dot.active { border-color: var(--gold); transform: scale(1.12); }
 
     .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .chip {
       border: 1px solid var(--line);
-      background: transparent;
+      background: rgba(255, 255, 255, 0.06);
       color: var(--ink);
       padding: 8px 13px;
       border-radius: 999px;
@@ -370,7 +383,7 @@
       cursor: pointer;
     }
 
-    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    .chip.active { background: var(--gold); color: #141820; border-color: var(--gold); font-weight: 600; }
 
     .file-input {
       width: 100%;
@@ -378,6 +391,8 @@
       padding: 10px;
       border: 1px dashed var(--line);
       border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
     }
 
     .preview-img {
@@ -390,14 +405,14 @@
     }
 
     .wish-card {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 14px;
       margin-top: 10px;
     }
 
-    body.theme-night .wish-card { background: rgba(255, 255, 255, 0.06); }
+    body.theme-cream .wish-card { background: #fff; }
 
     .wish-card-head {
       display: flex;
@@ -413,7 +428,7 @@
       height: 14px;
       border-radius: 50%;
       display: inline-block;
-      border: 1px solid rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
     .note { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
@@ -423,8 +438,9 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: #141c2b;
+      color: #fff;
+      border: 1px solid var(--gold);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
@@ -436,7 +452,7 @@
 <body>
   <div class="page-shell">
     <div class="top-bar">
-      <span class="brand">Abeto</span>
+      <span class="eyebrow">Navidad 2026</span>
       <div class="top-controls">
         <span class="countdown" id="countdownText">Cargando...</span>
         <button class="icon-btn" id="musicBtn" title="Música navideña">🔇</button>
@@ -444,15 +460,22 @@
     </div>
 
     <div class="main-grid">
-      <div class="canvas-wrap" id="canvasWrap">
-        <div class="canvas-hint">Arrastra para girar 360° · Toca para música</div>
+      <div class="mobile-title-wrap">
+        <h1 class="title">El árbol de<br />Getsemaní Peraza</h1>
+      </div>
+
+      <div class="tree-col">
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="canvas-hint">Arrastra a los lados para girar · Toca para música</div>
+        </div>
       </div>
 
       <div class="info-col">
-        <h1 class="title">El árbol de<br />Getsemaní Peraza</h1>
-        <p class="subtitle-date">Creado el 23 de diciembre de 2026</p>
+        <div class="desktop-title-wrap">
+          <h1 class="title">El árbol de<br />Getsemaní Peraza</h1>
+        </div>
 
-        <p class="status-main" id="statusMain">Todavía no hay regalos bajo el árbol</p>
+        <p class="status-main" id="statusMain">Todavía no hay regalos.</p>
         <p class="status-sub" id="statusSub">Se abren el 25 de diciembre.</p>
 
         <div class="actions">
@@ -462,7 +485,7 @@
         </div>
 
         <div class="footer-links">
-          <button class="link-btn" id="replayBtn">↻ Repetir caída de regalos</button>
+          <button class="link-btn" id="replayBtn">↻ Repetir entrada</button>
           <button class="link-btn" id="shareBtn">Compartir</button>
           <button class="link-btn" id="ownerBtn">🔒 Getsemaní</button>
         </div>
@@ -487,11 +510,12 @@
 
       <label>Color de tu bambalina y regalo</label>
       <div class="color-picker" id="colorPicker">
-        <button type="button" class="color-dot active" data-color="#b83b2d" style="background:#b83b2d"></button>
-        <button type="button" class="color-dot" data-color="#d2a54a" style="background:#d2a54a"></button>
-        <button type="button" class="color-dot" data-color="#e4b5b0" style="background:#e4b5b0"></button>
-        <button type="button" class="color-dot" data-color="#2c6f73" style="background:#2c6f73"></button>
-        <button type="button" class="color-dot" data-color="#f2efe4" style="background:#f2efe4"></button>
+        <button type="button" class="color-dot active" data-color="#c0392b" style="background:#c0392b"></button>
+        <button type="button" class="color-dot" data-color="#d4a43f" style="background:#d4a43f"></button>
+        <button type="button" class="color-dot" data-color="#e8b4bc" style="background:#e8b4bc"></button>
+        <button type="button" class="color-dot" data-color="#1e6f5c" style="background:#1e6f5c"></button>
+        <button type="button" class="color-dot" data-color="#3a6ea5" style="background:#3a6ea5"></button>
+        <button type="button" class="color-dot" data-color="#f5f3ea" style="background:#f5f3ea"></button>
       </div>
 
       <label for="senderPhoto">Foto opcional (regalo especial)</label>
@@ -512,30 +536,32 @@
         <button class="close-btn" data-close="decorModal">&times;</button>
       </div>
 
-      <label>Ambiente</label>
+      <label>Fondo navideño</label>
       <div class="chip-row" id="themePicker">
-        <button type="button" class="chip" data-theme="cream">Minimalista claro</button>
         <button type="button" class="chip" data-theme="night">Noche mágica</button>
+        <button type="button" class="chip" data-theme="cream">Minimalista claro</button>
       </div>
 
       <label>Color del abeto</label>
       <div class="color-picker" id="treeColorPicker">
-        <button type="button" class="color-dot" data-tree="#f4f3ec" style="background:#f4f3ec" title="Blanco cerámica"></button>
-        <button type="button" class="color-dot" data-tree="#2a5140" style="background:#2a5140" title="Verde pino"></button>
-        <button type="button" class="color-dot" data-tree="#e9c8c5" style="background:#e9c8c5" title="Rosa pastel"></button>
-        <button type="button" class="color-dot" data-tree="#2d2e2b" style="background:#2d2e2b" title="Negro elegante"></button>
+        <button type="button" class="color-dot" data-tree="#1f5440" style="background:#1f5440" title="Verde pino"></button>
+        <button type="button" class="color-dot" data-tree="#f5f4ee" style="background:#f5f4ee" title="Blanco nevado"></button>
+        <button type="button" class="color-dot" data-tree="#e9c4c2" style="background:#e9c4c2" title="Rosa pastel"></button>
+        <button type="button" class="color-dot" data-tree="#2a2d2f" style="background:#2a2d2f" title="Negro elegante"></button>
       </div>
 
       <label>Luces</label>
       <div class="chip-row" id="lightStylePicker">
-        <button type="button" class="chip" data-lights="warm">Cálidas</button>
+        <button type="button" class="chip" data-lights="warm">Doradas</button>
         <button type="button" class="chip" data-lights="multi">Multicolor</button>
+        <button type="button" class="chip" data-lights="cool">Blanco frío</button>
         <button type="button" class="chip" data-lights="off">Apagadas</button>
       </div>
 
-      <label>Giro automático</label>
+      <label>Animaciones</label>
       <div class="chip-row">
         <button type="button" class="chip" id="toggleSpinBtn">Giro: Sí</button>
+        <button type="button" class="chip" id="toggleSnowBtn">Nieve: Sí</button>
       </div>
     </div>
   </div>
@@ -610,15 +636,16 @@
     }
 
     let allWishes = [];
-    let selectedColor = "#b83b2d";
+    let selectedColor = "#c0392b";
     let photoBase64 = "";
     let isOwnerUnlocked = sessionStorage.getItem("getsemani_owner") === "1";
 
-    let decor = JSON.parse(localStorage.getItem("getsemani_decor_v2") || "null") || {
-      theme: "cream",
-      treeColor: "#f4f3ec",
+    let decor = JSON.parse(localStorage.getItem("getsemani_decor_v3") || "null") || {
+      theme: "night",
+      treeColor: "#1f5440",
       lights: "warm",
-      spin: true
+      spin: true,
+      snow: true
     };
 
     // ===== CAJITA DE MÚSICA NAVIDEÑA =====
@@ -649,7 +676,7 @@
       osc.frequency.setValueAtTime(freq, now);
       overtone.frequency.setValueAtTime(freq * 2, now);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.075, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.15);
       osc.connect(gain); overtone.connect(gain); gain.connect(audioCtx.destination);
       osc.start(now); overtone.start(now);
@@ -686,126 +713,119 @@
     };
     window.addEventListener("pointerdown", () => { if (!musicPlaying) startMusic(); }, { once: true });
 
-    // ===== ESCENA 3D REALISTA ESTILO ESCULTURA (ABETO) =====
+    // ===== ESCENA 3D =====
     const wrap = document.getElementById("canvasWrap");
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(36, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-    camera.position.set(0, 2.75, 8.6);
-    camera.lookAt(0, 1.45, 0);
+    const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+    camera.position.set(0, 2.35, 8.2);
+    camera.lookAt(0, 1.5, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
     wrap.appendChild(renderer.domElement);
 
-    // Iluminación de estudio suave realista
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d6cc, 0.95));
+    const ambientLight = new THREE.AmbientLight(0xdce6ff, 0.78);
+    scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff9ee, 1.15);
-    keyLight.position.set(4.5, 8.5, 5.5);
+    const keyLight = new THREE.DirectionalLight(0xfff1d0, 1.25);
+    keyLight.position.set(4, 7.5, 5);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
-    keyLight.shadow.radius = 4;
-    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xeef3fa, 0.45);
-    fillLight.position.set(-5, 3, -3);
-    scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight(0x9bc4ff, 0.55);
+    rimLight.position.set(-5, 4, -4);
+    scene.add(rimLight);
+
+    const treeGlow = new THREE.PointLight(0xffd782, 1.6, 8);
+    treeGlow.position.set(0, 2.1, 1.7);
+    scene.add(treeGlow);
 
     const treeGroup = new THREE.Group();
     scene.add(treeGroup);
 
-    // Pedestal circular blanco tipo cerámica mate con sombra realista
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0xf7f7f4, roughness: 0.78, metalness: 0.02 });
-    const baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.58, 0.22, 64), baseMat);
-    baseDisc.position.y = -0.11;
-    baseDisc.receiveShadow = true;
-    treeGroup.add(baseDisc);
+    // Base nevada circular
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.72 });
+    const baseMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.68, 2.8, 0.24, 56), baseMat);
+    baseMesh.position.y = -0.12;
+    baseMesh.receiveShadow = true;
+    treeGroup.add(baseMesh);
 
-    // Tronco corto de madera oscura
-    const trunk = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.16, 0.19, 0.52, 24),
-      new THREE.MeshStandardMaterial({ color: 0x3b2616, roughness: 0.92 })
+    const snowRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.62, 0.08, 12, 64),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 })
     );
-    trunk.position.y = 0.26;
+    snowRing.rotation.x = Math.PI / 2;
+    snowRing.position.y = 0.01;
+    treeGroup.add(snowRing);
+
+    // Tronco
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22, 0.29, 0.72, 18),
+      new THREE.MeshStandardMaterial({ color: 0x4b311d, roughness: 0.9 })
+    );
+    trunk.position.y = 0.34;
     trunk.castShadow = true;
     treeGroup.add(trunk);
 
-    // Material de cerámica mate para los anillos esculpidos del abeto
-    const treeMat = new THREE.MeshStandardMaterial({
+    const tierMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(decor.treeColor),
-      roughness: 0.62,
-      metalness: 0.02
+      roughness: 0.58,
+      metalness: 0.04
     });
 
-    // Perfil redondeado realista con LatheGeometry (8 niveles suaves y redondeados)
-    const levels = [
-      { y: 0.68, rBot: 1.54, rTop: 1.12, h: 0.42 },
-      { y: 1.06, rBot: 1.38, rTop: 0.98, h: 0.40 },
-      { y: 1.44, rBot: 1.22, rTop: 0.84, h: 0.39 },
-      { y: 1.80, rBot: 1.05, rTop: 0.70, h: 0.38 },
-      { y: 2.15, rBot: 0.88, rTop: 0.56, h: 0.37 },
-      { y: 2.49, rBot: 0.70, rTop: 0.41, h: 0.35 },
-      { y: 2.81, rBot: 0.52, rTop: 0.26, h: 0.33 },
-      { y: 3.12, rBot: 0.34, rTop: 0.06, h: 0.38 }
+    const tiers = [
+      { r: 1.56, h: 1.18, y: 1.06 },
+      { r: 1.32, h: 1.08, y: 1.64 },
+      { r: 1.06, h: 0.98, y: 2.18 },
+      { r: 0.80, h: 0.88, y: 2.68 },
+      { r: 0.54, h: 0.78, y: 3.14 }
     ];
 
-    function makeRoundedTier(rBot, rTop, h) {
-      const pts = [
-        new THREE.Vector2(0.01, -h * 0.48),
-        new THREE.Vector2(rBot * 0.88, -h * 0.48),
-        new THREE.Vector2(rBot * 0.98, -h * 0.36),
-        new THREE.Vector2(rBot, -h * 0.14),
-        new THREE.Vector2(rBot * 0.94, h * 0.12),
-        new THREE.Vector2(rTop * 1.05, h * 0.42),
-        new THREE.Vector2(rTop, h * 0.52),
-        new THREE.Vector2(0.01, h * 0.52)
-      ];
-      return new THREE.LatheGeometry(pts, 48);
-    }
-
-    levels.forEach((lv) => {
-      const mesh = new THREE.Mesh(makeRoundedTier(lv.rBot, lv.rTop, lv.h), treeMat);
-      mesh.position.y = lv.y;
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      treeGroup.add(mesh);
+    const tierMeshes = [];
+    tiers.forEach((t) => {
+      const m = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 36), tierMat);
+      m.position.y = t.y;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      treeGroup.add(m);
+      tierMeshes.push({ mesh: m, targetY: t.y });
     });
 
-    function getRadiusAtY(y) {
-      let r = 0.28;
-      for (const lv of levels) {
-        if (y >= lv.y - lv.h * 0.5 && y <= lv.y + lv.h * 0.5) {
-          const t = (y - (lv.y - lv.h * 0.5)) / lv.h;
-          r = lv.rBot * (1 - t) + lv.rTop * t;
-          break;
+    function getSurfaceRadius(y) {
+      let best = 0.42;
+      tiers.forEach((t) => {
+        const bottom = t.y - t.h / 2;
+        const top = t.y + t.h / 2;
+        if (y >= bottom && y <= top) {
+          const frac = (top - y) / t.h;
+          const r = t.r * frac;
+          if (r > best) best = r;
         }
-      }
-      return r;
+      });
+      return best;
     }
 
-    // Alambre negro delgado en espiral con micro-lucecitas cálidas (igual al video)
-    const wirePts = [];
-    for (let i = 0; i <= 140; i++) {
-      const u = i / 140;
-      const y = 0.62 + u * 2.52;
-      const r = getRadiusAtY(y) + 0.05;
-      const a = u * Math.PI * 10.5;
-      wirePts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+    // Guirnalda dorada en espiral POR FUERA del árbol
+    const garlandPts = [];
+    for (let i = 0; i <= 100; i++) {
+      const u = i / 100;
+      const y = 0.72 + u * 2.55;
+      const r = getSurfaceRadius(y) + 0.09;
+      const a = u * Math.PI * 8.5;
+      garlandPts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
     }
-    const wireCurve = new THREE.CatmullRomCurve3(wirePts);
-    const wireMesh = new THREE.Mesh(
-      new THREE.TubeGeometry(wireCurve, 160, 0.012, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0x262624, roughness: 0.7 })
+    const garlandCurve = new THREE.CatmullRomCurve3(garlandPts);
+    const garlandMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(garlandCurve, 130, 0.025, 8, false),
+      new THREE.MeshStandardMaterial({
+        color: 0xe6c15a, metalness: 0.85, roughness: 0.2, emissive: 0x6b4c08, emissiveIntensity: 0.3
+      })
     );
-    treeGroup.add(wireMesh);
+    treeGroup.add(garlandMesh);
 
     const lightsGroup = new THREE.Group();
     treeGroup.add(lightsGroup);
@@ -816,23 +836,30 @@
       lightMats.length = 0;
       if (decor.lights === "off") return;
       const palette = decor.lights === "multi"
-        ? [0xff595e, 0xffca3a, 0x8ac926, 0x1982c4]
-        : [0xffe7a8, 0xffd272];
-      const count = 46;
-      for (let i = 0; i < count; i++) {
-        const u = (i + 0.5) / count;
-        const p = wireCurve.getPointAt(u);
+        ? [0xff595e, 0xffca3a, 0x8ac926, 0x1982c4, 0xff9f1c]
+        : decor.lights === "cool"
+        ? [0xdff4ff, 0xffffff]
+        : [0xffe394, 0xffc84a];
+
+      const total = 56;
+      for (let i = 0; i < total; i++) {
+        const u = i / total;
+        const y = 0.72 + u * 2.55;
+        const r = getSurfaceRadius(y) + 0.12;
+        const a = u * Math.PI * 8.5 + 0.15;
         const col = palette[i % palette.length];
-        const m = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.35, roughness: 0.2 });
+        const m = new THREE.MeshStandardMaterial({
+          color: col, emissive: col, emissiveIntensity: 1.5, roughness: 0.15
+        });
         lightMats.push(m);
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), m);
-        bulb.position.copy(p);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), m);
+        bulb.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
         lightsGroup.add(bulb);
       }
     }
 
-    // Estrella dorada 3D esculpida en la punta
-    function createStarGeo(outerR = 0.27, innerR = 0.12, depth = 0.08) {
+    // Estrella dorada 3D
+    function createStarGeo(outerR = 0.30, innerR = 0.13, depth = 0.09) {
       const shape = new THREE.Shape();
       for (let i = 0; i < 10; i++) {
         const rad = i % 2 === 0 ? outerR : innerR;
@@ -841,127 +868,154 @@
         else shape.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
       }
       shape.closePath();
-      const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 });
+      const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2 });
       g.center();
       return g;
     }
 
-    const starMat = new THREE.MeshStandardMaterial({
-      color: 0xd9b359, metalness: 0.78, roughness: 0.25, emissive: 0x6e5110, emissiveIntensity: 0.22
-    });
-    const starMesh = new THREE.Mesh(createStarGeo(), starMat);
-    starMesh.position.y = 3.56;
-    starMesh.castShadow = true;
-    treeGroup.add(starMesh);
+    const topperGroup = new THREE.Group();
+    topperGroup.position.y = 3.62;
+    topperGroup.add(new THREE.Mesh(
+      createStarGeo(),
+      new THREE.MeshStandardMaterial({
+        color: 0xf2cb5c, metalness: 0.85, roughness: 0.18, emissive: 0x996d10, emissiveIntensity: 0.65
+      })
+    ));
+    treeGroup.add(topperGroup);
 
-    // Bambalinas colgando con su hilito y casquillo dorado
     const ornamentsGroup = new THREE.Group();
     treeGroup.add(ornamentsGroup);
 
-    function createHangingBauble(colorHex, size = 0.105) {
+    const giftsGroup = new THREE.Group();
+    treeGroup.add(giftsGroup);
+
+    // Estrellas titilantes de fondo
+    const starCount = 140;
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 18;
+      starPos[i * 3 + 1] = Math.random() * 8 + 1.2;
+      starPos[i * 3 + 2] = -4 - Math.random() * 6;
+    }
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    const starPoints = new THREE.Points(
+      starGeo,
+      new THREE.PointsMaterial({ color: 0xfff5d4, size: 0.075, transparent: true, opacity: 0.9 })
+    );
+    scene.add(starPoints);
+
+    // Nieve 3D cayendo
+    const snowCount = 220;
+    const snowGeo = new THREE.BufferGeometry();
+    const snowPos = new Float32Array(snowCount * 3);
+    for (let i = 0; i < snowCount; i++) {
+      snowPos[i * 3] = (Math.random() - 0.5) * 10;
+      snowPos[i * 3 + 1] = Math.random() * 6.5;
+      snowPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    }
+    snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
+    const snowPoints = new THREE.Points(
+      snowGeo,
+      new THREE.PointsMaterial({ color: 0xffffff, size: 0.08, transparent: true, opacity: 0.92 })
+    );
+    scene.add(snowPoints);
+
+    function createBauble(colorHex, size = 0.12) {
       const g = new THREE.Group();
-      const string = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.006, 0.006, 0.14, 6),
-        new THREE.MeshStandardMaterial({ color: 0x333330 })
-      );
-      string.position.y = -0.07;
-
-      const cap = new THREE.Mesh(
-        new THREE.CylinderGeometry(size * 0.28, size * 0.34, size * 0.3, 12),
-        new THREE.MeshStandardMaterial({ color: 0xd9b359, metalness: 0.85, roughness: 0.22 })
-      );
-      cap.position.y = -0.14;
-
       const ball = new THREE.Mesh(
         new THREE.SphereGeometry(size, 24, 24),
-        new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.25, roughness: 0.28 })
+        new THREE.MeshStandardMaterial({
+          color: colorHex, metalness: 0.55, roughness: 0.16, emissive: colorHex, emissiveIntensity: 0.12
+        })
       );
-      ball.position.y = -0.14 - size * 0.92;
       ball.castShadow = true;
-
-      g.add(string, cap, ball);
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xebd07a, metalness: 0.9, roughness: 0.2 });
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(size * 0.3, size * 0.36, size * 0.32, 12), goldMat);
+      cap.position.y = size * 0.95;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(size * 0.22, size * 0.05, 8, 16), goldMat);
+      ring.position.y = size * 1.18;
+      g.add(ball, cap, ring);
       return g;
     }
 
-    // Texturas estampadas reales para las cajas de regalo (rayas, lunares, cuadros)
-    function makeGiftTexture(baseColor, patternColor, style = "stripes") {
-      const c = document.createElement("canvas");
-      c.width = 128; c.height = 128;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = baseColor;
-      ctx.fillRect(0, 0, 128, 128);
-      ctx.fillStyle = patternColor;
-      if (style === "stripes") {
-        for (let x = 0; x < 128; x += 18) ctx.fillRect(x, 0, 6, 128);
-      } else if (style === "dots") {
-        for (let y = 16; y < 128; y += 32) {
-          for (let x = 16; x < 128; x += 32) {
-            ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-      } else {
-        ctx.globalAlpha = 0.25;
-        for (let i = 0; i < 128; i += 24) {
-          ctx.fillRect(i, 0, 6, 128);
-          ctx.fillRect(0, i, 128, 6);
-        }
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      return tex;
-    }
-
-    function makeGiftBox(styleIdx, colorHex, scale = 1) {
+    function makeGiftBox(colorHex, ribbonHex = 0xe8c36a, scale = 1) {
       const g = new THREE.Group();
-      const styles = [
-        { bg: "#f4f1ea", pat: colorHex || "#c64c3d", type: "stripes", rib: "#d9b359", w: 0.44, h: 0.34 },
-        { bg: colorHex || "#2f7074", pat: "#d8ecf0", type: "dots", rib: "#d9b359", w: 0.56, h: 0.32 },
-        { bg: "#ecd0cd", pat: "#ffffff", type: "plaid", rib: "#c99c3c", w: 0.48, h: 0.36 }
-      ];
-      const st = styles[styleIdx % styles.length];
-      const w = st.w * scale;
-      const h = st.h * scale;
-      const d = w * 0.92;
+      const w = 0.48 * scale;
+      const h = 0.36 * scale;
+      const d = 0.48 * scale;
 
-      const wrapMat = new THREE.MeshStandardMaterial({ map: makeGiftTexture(st.bg, st.pat, st.type), roughness: 0.55 });
-      const ribMat = new THREE.MeshStandardMaterial({ color: st.rib, metalness: 0.55, roughness: 0.28 });
+      const boxMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.42, metalness: 0.08 });
+      const ribMat = new THREE.MeshStandardMaterial({ color: ribbonHex, metalness: 0.65, roughness: 0.22 });
 
-      const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wrapMat);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), boxMat);
       body.position.y = h / 2;
       body.castShadow = true;
       body.receiveShadow = true;
 
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(w * 1.05, h * 0.24, d * 1.05), wrapMat);
-      lid.position.y = h * 0.96;
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(w * 1.07, h * 0.26, d * 1.07), boxMat);
+      lid.position.y = h * 0.95;
       lid.castShadow = true;
 
-      const r1 = new THREE.Mesh(new THREE.BoxGeometry(w * 1.07, h * 1.08, w * 0.14), ribMat);
-      r1.position.y = h * 0.54;
-      const r2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.14, h * 1.08, d * 1.07), ribMat);
-      r2.position.y = h * 0.54;
+      const r1 = new THREE.Mesh(new THREE.BoxGeometry(w * 1.09, h * 1.1, w * 0.17), ribMat);
+      r1.position.y = h * 0.56;
+      const r2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.17, h * 1.1, d * 1.09), ribMat);
+      r2.position.y = h * 0.56;
 
-      const bowL = new THREE.Mesh(new THREE.TorusGeometry(w * 0.15, w * 0.042, 10, 20), ribMat);
-      bowL.position.set(-w * 0.11, h * 1.15, 0);
+      const bowL = new THREE.Mesh(new THREE.TorusGeometry(w * 0.16, w * 0.045, 10, 20), ribMat);
+      bowL.position.set(-w * 0.12, h * 1.16, 0);
       bowL.rotation.set(0.1, Math.PI / 5, 0.25);
 
-      const bowR = new THREE.Mesh(new THREE.TorusGeometry(w * 0.15, w * 0.042, 10, 20), ribMat);
-      bowR.position.set(w * 0.11, h * 1.15, 0);
+      const bowR = new THREE.Mesh(new THREE.TorusGeometry(w * 0.16, w * 0.045, 10, 20), ribMat);
+      bowR.position.set(w * 0.12, h * 1.16, 0);
       bowR.rotation.set(0.1, -Math.PI / 5, -0.25);
 
       g.add(body, lid, r1, r2, bowL, bowR);
       return g;
     }
 
-    const giftsGroup = new THREE.Group();
-    treeGroup.add(giftsGroup);
+    // ===== ANIMACIÓN DE ENTRADA PARTE POR PARTE =====
+    let fallingParts = [];
+    let poppingOrbs = [];
     let fallingGifts = [];
+    let introTimer = 0;
 
-    function triggerGiftDrop() {
+    function triggerIntroAnimation() {
+      introTimer = 0;
+      fallingParts = [];
+
+      trunk.position.y = 4.6;
+      fallingParts.push({ mesh: trunk, targetY: 0.34, vy: 0, delay: 0.05, elapsed: 0, settled: false });
+
+      tierMeshes.forEach((tm, idx) => {
+        tm.mesh.position.y = tm.targetY + 4.8 + idx * 0.45;
+        tm.mesh.rotation.z = (idx % 2 === 0 ? 1 : -1) * 0.15;
+        fallingParts.push({
+          mesh: tm.mesh,
+          targetY: tm.targetY,
+          vy: 0,
+          delay: 0.28 + idx * 0.22,
+          elapsed: 0,
+          settled: false
+        });
+      });
+
+      garlandMesh.scale.set(0.01, 0.01, 0.01);
+      lightsGroup.visible = false;
+
+      topperGroup.position.y = 7.6;
+      fallingParts.push({ mesh: topperGroup, targetY: 3.62, vy: 0, delay: 1.55, elapsed: 0, settled: false });
+
+      poppingOrbs.forEach((po, idx) => {
+        po.mesh.scale.set(0.01, 0.01, 0.01);
+        po.delay = 1.7 + idx * 0.06;
+        po.progress = 0;
+      });
+
       fallingGifts.forEach((fg, idx) => {
-        fg.mesh.position.y = 4.9 + idx * 0.95;
-        fg.mesh.rotation.z = (idx % 2 === 0 ? 1 : -1) * 0.18;
+        fg.mesh.position.y = 5.5 + idx * 0.7;
         fg.vy = 0;
-        fg.delay = 0.25 + idx * 0.34;
+        fg.delay = 2.0 + idx * 0.2;
         fg.elapsed = 0;
         fg.settled = false;
       });
@@ -970,47 +1024,50 @@
     function rebuildSceneItems(shouldDrop = true) {
       ornamentsGroup.clear();
       giftsGroup.clear();
+      poppingOrbs = [];
       fallingGifts = [];
 
-      // Bambalinas fijas elegantes + las de los invitados
-      const baseColors = ["#b83b2d", "#d2a54a", "#e4b5b0", "#f2efe4", "#b83b2d", "#d2a54a", "#e4b5b0", "#b83b2d", "#d2a54a", "#f2efe4", "#e4b5b0", "#b83b2d"];
+      const defaultPalette = ["#c0392b", "#d4a43f", "#e8b4bc", "#f5f3ea", "#c0392b", "#d4a43f", "#1e6f5c", "#3a6ea5", "#e8b4bc", "#d4a43f", "#c0392b", "#f5f3ea"];
       const orbList = allWishes.length >= 12
         ? allWishes
-        : [...allWishes, ...baseColors.slice(0, 12 - allWishes.length).map((c) => ({ color: c }))];
+        : [...allWishes, ...defaultPalette.slice(0, 12 - allWishes.length).map((c) => ({ color: c }))];
 
       orbList.forEach((w, idx) => {
-        const lvIdx = idx % 6;
-        const lv = levels[lvIdx];
-        const y = lv.y + 0.04;
-        const r = lv.rBot * 0.96;
+        const rows = 4;
+        const row = idx % rows;
+        const y = [0.92, 1.48, 2.04, 2.62][row] + (Math.floor(idx / rows) % 2) * 0.1;
+        const r = getSurfaceRadius(y) + 0.12;
         const angle = idx * 2.39996;
-        const bauble = createHangingBauble(w.color || "#b83b2d", lvIdx >= 4 ? 0.085 : 0.105);
+        const bauble = createBauble(w.color || "#c0392b", row === 3 ? 0.095 : 0.12);
         bauble.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
         ornamentsGroup.add(bauble);
+        poppingOrbs.push({ mesh: bauble, delay: 1.7 + idx * 0.06, progress: shouldDrop ? 0 : 1 });
       });
 
-      // Cajas de regalo (si no hay envíos aún, se muestran 3 cajas de muestra exactamente como en el video)
-      const giftItems = allWishes.length
-        ? allWishes.slice(0, 9)
+      const giftList = allWishes.length
+        ? allWishes.slice(0, 10)
         : [
-            { color: "#c97a76" },
-            { color: "#2f7074" },
-            { color: "#c64c3d" }
+            { color: "#b5302a", photo: true },
+            { color: "#d4a43f" },
+            { color: "#1e6f5c" },
+            { color: "#e8b4bc" }
           ];
 
-      giftItems.forEach((w, idx) => {
-        const spread = giftItems.length <= 3 ? [-0.95, 0.0, 0.95] : null;
-        const angle = spread ? (spread[idx] * 0.65) : ((idx / giftItems.length) * Math.PI * 2 + 0.2);
-        const dist = idx % 2 === 1 ? 1.48 : 1.78;
-        const gift = makeGiftBox(idx, w.color, w.photo ? 1.08 : 0.96);
-        gift.position.set(Math.sin(angle) * dist, shouldDrop ? 4.9 + idx * 0.95 : 0, Math.cos(angle) * dist);
+      giftList.forEach((w, idx) => {
+        const angle = giftList.length === 1
+          ? 0.25
+          : ((idx / giftList.length) * Math.PI * 1.4 - Math.PI * 0.7);
+        const dist = idx % 2 === 0 ? 1.55 : 1.98;
+        const ribbon = (w.color === "#d4a43f" || w.color === "#f5f3ea") ? 0xb5302a : 0xebd07a;
+        const gift = makeGiftBox(w.color || "#b5302a", ribbon, w.photo ? 1.12 : 0.96);
+        gift.position.set(Math.sin(angle) * dist, shouldDrop ? 5.5 + idx * 0.7 : 0, Math.cos(angle) * dist);
         gift.rotation.y = angle * 0.5 + 0.25;
         giftsGroup.add(gift);
 
         fallingGifts.push({
           mesh: gift,
           vy: 0,
-          delay: 0.25 + idx * 0.34,
+          delay: 2.0 + idx * 0.2,
           elapsed: 0,
           settled: !shouldDrop
         });
@@ -1018,10 +1075,13 @@
     }
 
     function applyDecor() {
-      document.body.classList.toggle("theme-night", decor.theme === "night");
-      treeMat.color.set(decor.treeColor);
+      document.body.classList.toggle("theme-cream", decor.theme === "cream");
+      tierMat.color.set(decor.treeColor);
+      snowPoints.visible = !!decor.snow;
+      starPoints.visible = decor.theme !== "cream";
+      ambientLight.intensity = decor.theme === "cream" ? 0.98 : 0.76;
       buildLights();
-      localStorage.setItem("getsemani_decor_v2", JSON.stringify(decor));
+      localStorage.setItem("getsemani_decor_v3", JSON.stringify(decor));
       syncDecorUI();
     }
 
@@ -1031,15 +1091,16 @@
       document.querySelectorAll("#lightStylePicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.lights === decor.lights));
       document.getElementById("toggleSpinBtn").textContent = `Giro: ${decor.spin ? "Sí" : "No"}`;
       document.getElementById("toggleSpinBtn").classList.toggle("active", decor.spin);
+      document.getElementById("toggleSnowBtn").textContent = `Nieve: ${decor.snow ? "Sí" : "No"}`;
+      document.getElementById("toggleSnowBtn").classList.toggle("active", decor.snow);
     }
 
     applyDecor();
     rebuildSceneItems(true);
-    triggerGiftDrop();
+    triggerIntroAnimation();
 
-    document.getElementById("replayBtn").onclick = () => triggerGiftDrop();
+    document.getElementById("replayBtn").onclick = () => triggerIntroAnimation();
 
-    // Arrastre horizontal para girar 360° sin bloquear el scroll vertical
     let isDragging = false;
     let lastX = 0;
     wrap.addEventListener("pointerdown", (e) => { isDragging = true; lastX = e.clientX; });
@@ -1058,40 +1119,82 @@
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     });
 
-    let clockTime = 0;
+    function easeOutBack(x) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+
+    let tClock = 0;
     function animate() {
       requestAnimationFrame(animate);
       const dt = 0.016;
-      clockTime += dt;
+      tClock += dt;
+      introTimer += dt;
 
-      if (decor.spin && !isDragging) {
-        treeGroup.rotation.y += 0.0038;
+      fallingParts.forEach((p) => {
+        if (p.settled) return;
+        p.elapsed += dt;
+        if (p.elapsed < p.delay) return;
+        p.vy -= 21 * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.rotation.z *= 0.86;
+        if (p.mesh.position.y <= p.targetY) {
+          p.mesh.position.y = p.targetY;
+          if (Math.abs(p.vy) > 1.35) {
+            p.vy = -p.vy * 0.32;
+          } else {
+            p.vy = 0;
+            p.mesh.rotation.z = 0;
+            p.settled = true;
+          }
+        }
+      });
+
+      if (introTimer > 1.42) {
+        const gs = Math.min(1, (introTimer - 1.42) * 2.8);
+        garlandMesh.scale.set(gs, gs, gs);
+        lightsGroup.visible = true;
       }
 
-      // Caída realista de regalos con rebote e inclinación
+      poppingOrbs.forEach((po) => {
+        if (po.progress >= 1 || introTimer < po.delay) return;
+        po.progress = Math.min(1, po.progress + dt * 3.8);
+        const s = Math.max(0.01, easeOutBack(po.progress));
+        po.mesh.scale.set(s, s, s);
+      });
+
       fallingGifts.forEach((fg) => {
         if (fg.settled) return;
         fg.elapsed += dt;
         if (fg.elapsed < fg.delay) return;
-        fg.vy -= 20 * dt;
+        fg.vy -= 18 * dt;
         fg.mesh.position.y += fg.vy * dt;
-        fg.mesh.rotation.z *= 0.88;
         if (fg.mesh.position.y <= 0) {
           fg.mesh.position.y = 0;
-          if (Math.abs(fg.vy) > 1.3) {
-            fg.vy = -fg.vy * 0.34;
+          if (Math.abs(fg.vy) > 1.2) {
+            fg.vy = -fg.vy * 0.36;
           } else {
             fg.vy = 0;
-            fg.mesh.rotation.z = 0;
             fg.settled = true;
           }
         }
       });
 
+      if (decor.spin && !isDragging) treeGroup.rotation.y += 0.0042;
+      topperGroup.rotation.y += 0.016;
       lightMats.forEach((m, i) => {
-        m.emissiveIntensity = 0.7 + Math.sin(clockTime * 3 + i * 0.75) * 0.45;
+        m.emissiveIntensity = 0.8 + Math.sin(tClock * 3.2 + i * 0.65) * 0.7;
       });
-
+      if (decor.snow) {
+        const arr = snowGeo.attributes.position.array;
+        for (let i = 0; i < snowCount; i++) {
+          arr[i * 3 + 1] -= 0.016;
+          arr[i * 3] += Math.sin(tClock + i) * 0.002;
+          if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 6.5;
+        }
+        snowGeo.attributes.position.needsUpdate = true;
+      }
       renderer.render(scene, camera);
     }
     animate();
@@ -1118,13 +1221,11 @@
     function updateStatusText() {
       const count = allWishes.length;
       document.getElementById("statusMain").textContent =
-        count === 0 ? "Todavía no hay regalos bajo el árbol" :
-        count === 1 ? "1 regalo bajo el árbol" :
-        `${count} regalos bajo el árbol`;
+        count === 0 ? "Todavía no hay regalos." :
+        count === 1 ? "1 regalo bajo el árbol." :
+        `${count} regalos bajo el árbol.`;
       document.getElementById("statusSub").textContent =
-        Date.now() >= REVEAL_DATE
-          ? "¡Feliz Navidad! Ya se pueden abrir."
-          : "Se abren el 25 de diciembre.";
+        Date.now() >= REVEAL_DATE ? "¡Feliz Navidad! Ya se pueden abrir." : "Se abren el 25 de diciembre.";
       const mine = allWishes.filter((w) => w.clientId === clientId);
       document.getElementById("openMineBtn").style.display = mine.length ? "inline-flex" : "none";
     }
@@ -1140,7 +1241,7 @@
       document.getElementById("mineList").innerHTML = mine.map((w) => `
         <div class="wish-card">
           <div class="wish-card-head">
-            <span class="orb-badge" style="background:${w.color || "#b83b2d"}"></span>
+            <span class="orb-badge" style="background:${w.color || "#c0392b"}"></span>
             <span>${escapeHtml(w.name)}</span>
           </div>
           <p>${escapeHtml(w.message)}</p>
@@ -1162,7 +1263,7 @@
           ? allWishes.map((w) => `
               <div class="wish-card">
                 <div class="wish-card-head">
-                  <span class="orb-badge" style="background:${w.color || "#b83b2d"}"></span>
+                  <span class="orb-badge" style="background:${w.color || "#c0392b"}"></span>
                   <span>${escapeHtml(w.name)}</span>
                 </div>
                 <p>${escapeHtml(w.message)}</p>
@@ -1198,6 +1299,7 @@
     document.querySelectorAll("#treeColorPicker .color-dot").forEach((b) => { b.onclick = () => { decor.treeColor = b.dataset.tree; applyDecor(); saveDecorRemote(); }; });
     document.querySelectorAll("#lightStylePicker .chip").forEach((b) => { b.onclick = () => { decor.lights = b.dataset.lights; applyDecor(); saveDecorRemote(); }; });
     document.getElementById("toggleSpinBtn").onclick = () => { decor.spin = !decor.spin; applyDecor(); saveDecorRemote(); };
+    document.getElementById("toggleSnowBtn").onclick = () => { decor.snow = !decor.snow; applyDecor(); saveDecorRemote(); };
 
     document.querySelectorAll("#colorPicker .color-dot").forEach((dot) => {
       dot.onclick = () => {
@@ -1268,7 +1370,7 @@
       allWishes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       updateStatusText();
       rebuildSceneItems(true);
-      if (firstLoad) { firstLoad = false; triggerGiftDrop(); }
+      if (firstLoad) { firstLoad = false; triggerIntroAnimation(); }
       if (document.getElementById("ownerModal").classList.contains("open")) renderOwnerView();
     });
 
