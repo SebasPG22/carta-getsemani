@@ -9,8 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #efefe9;
-      --bg-bottom: #e2e2da;
+      --bg-top: #0f1b2d;
+      --bg-mid: #1a2d47;
+      --bg-bot: #273e5c;
+      --ink: #f7f4eb;
+      --muted: #c9d1de;
+      --card: #162235;
+      --line: rgba(255, 255, 255, 0.16);
+      --gold: #e8c36a;
+    }
+
+    body.theme-cream {
+      --bg-top: #f4f3ec;
+      --bg-mid: #ecebe2;
+      --bg-bot: #deddd2;
       --ink: #222320;
       --muted: #5a5b55;
       --card: #fafaf6;
@@ -21,19 +33,22 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #f4f4ef 0%, var(--bg) 55%, var(--bg-bottom) 100%);
+      background:
+        radial-gradient(circle at 50% 34%, rgba(232, 195, 106, 0.16) 0%, rgba(232, 195, 106, 0) 42%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
       color: var(--ink);
       font-family: 'Inter', sans-serif;
       display: flex;
       justify-content: center;
       overflow-x: hidden;
+      transition: background 0.4s ease, color 0.3s ease;
     }
 
     .app {
       width: 100%;
       max-width: 500px;
       min-height: 100vh;
-      padding: 24px 20px 36px;
+      padding: 22px 20px 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -44,20 +59,27 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
     }
 
     .eyebrow {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 25px;
+      color: var(--gold);
     }
 
     .countdown {
       font-size: 13px;
       font-weight: 500;
       color: var(--ink);
-      text-align: right;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      backdrop-filter: blur(6px);
     }
 
     .title {
@@ -66,14 +88,18 @@
       font-weight: 500;
       font-size: clamp(36px, 9.8vw, 48px);
       line-height: 1.04;
-      color: var(--ink);
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
     }
+
+    body.theme-cream .title { text-shadow: none; }
 
     .canvas-wrap {
       position: relative;
       width: 100%;
-      height: 390px;
-      margin: 6px 0;
+      height: 410px;
+      margin: 4px 0;
       touch-action: none;
       cursor: grab;
     }
@@ -86,12 +112,20 @@
       left: 50%;
       transform: translateX(-50%);
       font-size: 11px;
-      color: var(--muted);
-      background: rgba(250, 250, 246, 0.78);
-      padding: 4px 10px;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 5px 12px;
       border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       pointer-events: none;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+
+    body.theme-cream .canvas-hint {
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      border-color: rgba(0, 0, 0, 0.08);
     }
 
     .status-main {
@@ -104,10 +138,13 @@
     .status-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(26px, 6.8vw, 32px);
+      font-size: clamp(25px, 6.6vw, 31px);
       line-height: 1.15;
+      color: var(--gold);
       margin-bottom: 14px;
     }
+
+    body.theme-cream .status-sub { color: var(--muted); }
 
     .actions {
       display: flex;
@@ -117,21 +154,29 @@
 
     .btn {
       flex: 1 1 auto;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #f7f7f2;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #d7af52 0%, #b98b2c 100%);
+      color: #141820;
       padding: 12px 16px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
     .btn-outline {
-      background: rgba(255,255,255,0.55);
+      background: rgba(255, 255, 255, 0.09);
       color: var(--ink);
-      border: 1px solid #bdbdb2;
+      border: 1px solid var(--line);
+      font-weight: 500;
+      box-shadow: none;
+      backdrop-filter: blur(6px);
+    }
+
+    body.theme-cream .btn-outline {
+      background: rgba(255, 255, 255, 0.72);
     }
 
     .footer-links {
@@ -140,7 +185,7 @@
       align-items: center;
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      border-top: 1px solid var(--line);
       font-size: 13px;
     }
 
@@ -157,8 +202,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 20, 18, 0.48);
-      backdrop-filter: blur(4px);
+      background: rgba(8, 13, 22, 0.62);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -174,9 +219,11 @@
       max-height: 86vh;
       overflow-y: auto;
       background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
       border-radius: 24px;
       padding: 20px 18px 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
     }
 
     .modal-head {
@@ -191,7 +238,10 @@
       font-style: italic;
       font-size: 27px;
       font-weight: 600;
+      color: var(--gold);
     }
+
+    body.theme-cream .modal-title { color: var(--ink); }
 
     .close-btn {
       width: 34px;
@@ -199,6 +249,7 @@
       border-radius: 50%;
       border: 1px solid var(--line);
       background: transparent;
+      color: var(--ink);
       font-size: 18px;
       cursor: pointer;
     }
@@ -213,16 +264,22 @@
 
     input[type="text"],
     input[type="password"],
-    textarea,
-    select {
+    textarea {
       width: 100%;
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 11px 13px;
       font-size: 15px;
       font-family: 'Inter', sans-serif;
       color: var(--ink);
+      outline: none;
+    }
+
+    body.theme-cream input[type="text"],
+    body.theme-cream input[type="password"],
+    body.theme-cream textarea {
+      background: #fff;
     }
 
     textarea { min-height: 100px; resize: vertical; }
@@ -240,12 +297,12 @@
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
-      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.16);
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.22);
     }
 
     .color-dot.active {
-      border-color: var(--ink);
-      transform: scale(1.1);
+      border-color: var(--gold);
+      transform: scale(1.12);
     }
 
     .chip-row {
@@ -256,7 +313,7 @@
 
     .chip {
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.06);
       color: var(--ink);
       padding: 8px 13px;
       border-radius: 999px;
@@ -265,9 +322,10 @@
     }
 
     .chip.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+      background: var(--gold);
+      color: #141820;
+      border-color: var(--gold);
+      font-weight: 600;
     }
 
     .file-input {
@@ -276,7 +334,8 @@
       padding: 10px;
       border: 1px dashed var(--line);
       border-radius: 14px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
     }
 
     .preview-img {
@@ -289,12 +348,14 @@
     }
 
     .wish-card {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 14px;
       margin-top: 10px;
     }
+
+    body.theme-cream .wish-card { background: #fff; }
 
     .wish-card-head {
       display: flex;
@@ -310,7 +371,7 @@
       height: 14px;
       border-radius: 50%;
       display: inline-block;
-      border: 1px solid rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.4);
     }
 
     .note {
@@ -325,8 +386,9 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--ink);
+      background: #141c2b;
       color: #fff;
+      border: 1px solid var(--gold);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
@@ -339,14 +401,14 @@
   <div class="app">
     <div>
       <div class="top-bar">
-        <span class="eyebrow">Abeto</span>
+        <span class="eyebrow">Abeto de Navidad</span>
         <span class="countdown" id="countdownText">Cargando...</span>
       </div>
       <h1 class="title">El árbol de<br />Getsemaní Peraza</h1>
     </div>
 
     <div class="canvas-wrap" id="canvasWrap">
-      <div class="canvas-hint">Arrastra para girar el árbol 3D</div>
+      <div class="canvas-hint">Arrastra para girar el árbol 360°</div>
     </div>
 
     <div>
@@ -373,7 +435,7 @@
         <h2 class="modal-title">Deja tu regalo</h2>
         <button class="close-btn" data-close="sendModal">&times;</button>
       </div>
-      <p class="note">Tu esfera y caja de regalo aparecerán en el árbol 3D ahora mismo, pero tu mensaje y foto serán secretos hasta el 25 de diciembre.</p>
+      <p class="note">Tu bambalina y caja de regalo aparecerán en el árbol 3D ahora mismo, pero tu mensaje y foto serán secretos hasta el 25 de diciembre.</p>
 
       <label for="senderName">Tu nombre</label>
       <input type="text" id="senderName" placeholder="Ej. Sofía, tu prima..." maxlength="50" />
@@ -381,13 +443,14 @@
       <label for="senderMsg">Tu buen deseo</label>
       <textarea id="senderMsg" placeholder="Escribe unas palabras lindas para Getsemaní..."></textarea>
 
-      <label>Color de tu esfera y regalo</label>
+      <label>Color de tu bambalina y regalo</label>
       <div class="color-picker" id="colorPicker">
-        <button type="button" class="color-dot active" data-color="#b53f2f" style="background:#b53f2f"></button>
+        <button type="button" class="color-dot active" data-color="#c0392b" style="background:#c0392b"></button>
         <button type="button" class="color-dot" data-color="#d4a43f" style="background:#d4a43f"></button>
-        <button type="button" class="color-dot" data-color="#e4b5b0" style="background:#e4b5b0"></button>
+        <button type="button" class="color-dot" data-color="#e8b4bc" style="background:#e8b4bc"></button>
+        <button type="button" class="color-dot" data-color="#1e6f5c" style="background:#1e6f5c"></button>
+        <button type="button" class="color-dot" data-color="#3a6ea5" style="background:#3a6ea5"></button>
         <button type="button" class="color-dot" data-color="#f5f3ea" style="background:#f5f3ea"></button>
-        <button type="button" class="color-dot" data-color="#3f6e5b" style="background:#3f6e5b"></button>
       </div>
 
       <label for="senderPhoto">Foto opcional (regalo especial)</label>
@@ -408,12 +471,18 @@
         <button class="close-btn" data-close="decorModal">&times;</button>
       </div>
 
+      <label>Fondo navideño</label>
+      <div class="chip-row" id="themePicker">
+        <button type="button" class="chip" data-theme="night">Noche mágica</button>
+        <button type="button" class="chip" data-theme="cream">Minimalista crema</button>
+      </div>
+
       <label>Color del abeto</label>
       <div class="color-picker" id="treeColorPicker">
+        <button type="button" class="color-dot" data-tree="#1f4e3d" style="background:#1f4e3d" title="Verde pino"></button>
         <button type="button" class="color-dot" data-tree="#f6f5ef" style="background:#f6f5ef" title="Blanco nevado"></button>
-        <button type="button" class="color-dot" data-tree="#2f5241" style="background:#2f5241" title="Verde pino"></button>
-        <button type="button" class="color-dot" data-tree="#e9c8c5" style="background:#e9c8c5" title="Rosa pastel"></button>
-        <button type="button" class="color-dot" data-tree="#2c2d2a" style="background:#2c2d2a" title="Negro elegante"></button>
+        <button type="button" class="color-dot" data-tree="#e9c4c2" style="background:#e9c4c2" title="Rosa pastel"></button>
+        <button type="button" class="color-dot" data-tree="#2a2d2f" style="background:#2a2d2f" title="Negro elegante"></button>
       </div>
 
       <label>Luces</label>
@@ -428,16 +497,16 @@
       <div class="chip-row" id="topperPicker">
         <button type="button" class="chip" data-topper="star">Estrella dorada</button>
         <button type="button" class="chip" data-topper="bow">Lazo rojo</button>
-        <button type="button" class="chip" data-topper="crystal">Cristal blanco</button>
+        <button type="button" class="chip" data-topper="crystal">Cristal</button>
       </div>
 
-      <label>Efecto de giro y nieve</label>
-      <div class="chip-row" id="motionPicker">
+      <label>Animaciones</label>
+      <div class="chip-row">
         <button type="button" class="chip" id="toggleSpinBtn">Giro: Sí</button>
         <button type="button" class="chip" id="toggleSnowBtn">Nieve: Sí</button>
       </div>
 
-      <p class="note">Tu diseño se aplica en vivo y se guarda automáticamente en este árbol.</p>
+      <p class="note">Tu diseño se aplica en vivo y se guarda automáticamente en Firebase para todos.</p>
     </div>
   </div>
 
@@ -448,7 +517,7 @@
         <h2 class="modal-title">Tu envío</h2>
         <button class="close-btn" data-close="mineModal">&times;</button>
       </div>
-      <p class="note">Solo puedes ver lo que enviaste desde este teléfono.</p>
+      <p class="note">Por privacidad, solo puedes ver lo que enviaste desde este teléfono.</p>
       <div id="mineList"></div>
     </div>
   </div>
@@ -511,92 +580,137 @@
     }
 
     let allWishes = [];
-    let selectedColor = "#b53f2f";
+    let selectedColor = "#c0392b";
     let photoBase64 = "";
     let isOwnerUnlocked = sessionStorage.getItem("getsemani_owner") === "1";
 
     let decor = JSON.parse(localStorage.getItem("getsemani_decor") || "null") || {
-      treeColor: "#f6f5ef",
+      theme: "night",
+      treeColor: "#1f4e3d",
       lights: "warm",
       topper: "star",
       spin: true,
       snow: true
     };
 
-    // ===== ESCENA 3D CON THREE.JS =====
+    // ===== ESCENA 3D =====
     const wrap = document.getElementById("canvasWrap");
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-    camera.position.set(0, 2.3, 7.6);
-    camera.lookAt(0, 1.45, 0);
+    camera.position.set(0, 2.35, 7.9);
+    camera.lookAt(0, 1.5, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    const ambientLight = new THREE.AmbientLight(0xdce6ff, 0.72);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xfff7e6, 1.0);
-    dirLight.position.set(4, 7, 5);
-    dirLight.castShadow = true;
-    scene.add(dirLight);
+    const keyLight = new THREE.DirectionalLight(0xfff1d0, 1.15);
+    keyLight.position.set(4, 7.5, 5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
+    scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xdbe8ff, 0.45);
-    rimLight.position.set(-5, 3, -4);
+    const rimLight = new THREE.DirectionalLight(0x9bc4ff, 0.55);
+    rimLight.position.set(-5, 4, -4);
     scene.add(rimLight);
+
+    const treeGlow = new THREE.PointLight(0xffd782, 1.4, 7);
+    treeGlow.position.set(0, 2.2, 1.6);
+    scene.add(treeGlow);
 
     const treeGroup = new THREE.Group();
     scene.add(treeGroup);
 
-    // Base nevada circular
-    const baseGeo = new THREE.CylinderGeometry(2.55, 2.65, 0.22, 48);
-    const baseMat = new THREE.MeshStandardMaterial({ color: 0xf7f8f4, roughness: 0.7 });
-    const baseMesh = new THREE.Mesh(baseGeo, baseMat);
-    baseMesh.position.y = -0.11;
+    // Base nevada circular con borde suave
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f9, roughness: 0.72 });
+    const baseMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.68, 2.8, 0.24, 56), baseMat);
+    baseMesh.position.y = -0.12;
     baseMesh.receiveShadow = true;
     treeGroup.add(baseMesh);
 
+    const snowCap = new THREE.Mesh(
+      new THREE.TorusGeometry(2.62, 0.08, 12, 64),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 })
+    );
+    snowCap.rotation.x = Math.PI / 2;
+    snowCap.position.y = 0.01;
+    treeGroup.add(snowCap);
+
     // Tronco
     const trunk = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.22, 0.28, 0.65, 16),
-      new THREE.MeshStandardMaterial({ color: 0x4b321e, roughness: 0.9 })
+      new THREE.CylinderGeometry(0.22, 0.29, 0.72, 18),
+      new THREE.MeshStandardMaterial({ color: 0x4b311d, roughness: 0.9 })
     );
-    trunk.position.y = 0.3;
+    trunk.position.y = 0.34;
     trunk.castShadow = true;
     treeGroup.add(trunk);
 
-    // Capas del abeto 3D
-    const tierMeshes = [];
+    // Geometría de cada nivel del abeto
     const tierMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color(decor.treeColor),
-      roughness: 0.55,
+      roughness: 0.62,
       metalness: 0.04
     });
 
     const tiers = [
-      { r: 1.48, h: 1.12, y: 1.05 },
-      { r: 1.24, h: 1.04, y: 1.62 },
-      { r: 1.00, h: 0.95, y: 2.16 },
-      { r: 0.78, h: 0.86, y: 2.65 },
-      { r: 0.54, h: 0.76, y: 3.10 }
+      { r: 1.56, h: 1.18, y: 1.06 },
+      { r: 1.32, h: 1.08, y: 1.64 },
+      { r: 1.06, h: 0.98, y: 2.18 },
+      { r: 0.80, h: 0.88, y: 2.68 },
+      { r: 0.54, h: 0.78, y: 3.14 }
     ];
 
     tiers.forEach((t) => {
-      const m = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 32), tierMat);
+      const m = new THREE.Mesh(new THREE.ConeGeometry(t.r, t.h, 36), tierMat);
       m.position.y = t.y;
       m.castShadow = true;
       m.receiveShadow = true;
       treeGroup.add(m);
-      tierMeshes.push(m);
     });
 
-    // Grupos dinámicos
+    // Función para calcular el radio exacto de la superficie del abeto a una altura Y
+    function getSurfaceRadius(y) {
+      let best = 0.45;
+      tiers.forEach((t) => {
+        const bottom = t.y - t.h / 2;
+        const top = t.y + t.h / 2;
+        if (y >= bottom && y <= top) {
+          const frac = (top - y) / t.h;
+          const r = t.r * frac;
+          if (r > best) best = r;
+        }
+      });
+      return best;
+    }
+
+    // Guirnalda dorada en espiral alrededor del árbol
+    const garlandPts = [];
+    for (let i = 0; i <= 90; i++) {
+      const u = i / 90;
+      const y = 0.72 + u * 2.55;
+      const r = getSurfaceRadius(y) + 0.04;
+      const a = u * Math.PI * 8.5;
+      garlandPts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+    }
+    const garlandCurve = new THREE.CatmullRomCurve3(garlandPts);
+    const garlandMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(garlandCurve, 120, 0.022, 8, false),
+      new THREE.MeshStandardMaterial({
+        color: 0xe6c15a, metalness: 0.85, roughness: 0.2, emissive: 0x5c4208, emissiveIntensity: 0.25
+      })
+    );
+    treeGroup.add(garlandMesh);
+
     const topperGroup = new THREE.Group();
-    topperGroup.position.y = 3.55;
+    topperGroup.position.y = 3.62;
     treeGroup.add(topperGroup);
 
     const lightsGroup = new THREE.Group();
@@ -608,49 +722,75 @@
     const giftsGroup = new THREE.Group();
     treeGroup.add(giftsGroup);
 
+    // Estrellas de fondo
+    const starCount = 120;
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 18;
+      starPos[i * 3 + 1] = Math.random() * 8 + 1.5;
+      starPos[i * 3 + 2] = -4 - Math.random() * 6;
+    }
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+    const starPoints = new THREE.Points(
+      starGeo,
+      new THREE.PointsMaterial({ color: 0xfff3d0, size: 0.07, transparent: true, opacity: 0.85 })
+    );
+    scene.add(starPoints);
+
     // Nieve 3D
-    const snowCount = 160;
+    const snowCount = 200;
     const snowGeo = new THREE.BufferGeometry();
     const snowPos = new Float32Array(snowCount * 3);
     for (let i = 0; i < snowCount; i++) {
-      snowPos[i * 3] = (Math.random() - 0.5) * 9;
-      snowPos[i * 3 + 1] = Math.random() * 6;
-      snowPos[i * 3 + 2] = (Math.random() - 0.5) * 9;
+      snowPos[i * 3] = (Math.random() - 0.5) * 10;
+      snowPos[i * 3 + 1] = Math.random() * 6.5;
+      snowPos[i * 3 + 2] = (Math.random() - 0.5) * 10;
     }
     snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
     const snowPoints = new THREE.Points(
       snowGeo,
-      new THREE.PointsMaterial({ color: 0xffffff, size: 0.08, transparent: true, opacity: 0.85 })
+      new THREE.PointsMaterial({ color: 0xffffff, size: 0.075, transparent: true, opacity: 0.88 })
     );
     scene.add(snowPoints);
+
+    // Estrella 3D de 5 puntas
+    function createStarGeometry(outerR = 0.30, innerR = 0.13, depth = 0.09) {
+      const shape = new THREE.Shape();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+      }
+      shape.closePath();
+      const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2 });
+      g.center();
+      return g;
+    }
 
     function buildTopper() {
       topperGroup.clear();
       if (decor.topper === "star") {
-        const starMat = new THREE.MeshStandardMaterial({
-          color: 0xe6be5a, metalness: 0.75, roughness: 0.2, emissive: 0x6b4e10, emissiveIntensity: 0.35
+        const mat = new THREE.MeshStandardMaterial({
+          color: 0xf0c95c, metalness: 0.85, roughness: 0.18, emissive: 0x8f6610, emissiveIntensity: 0.55
         });
-        const a = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), starMat);
-        const b = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), starMat);
-        b.rotation.y = Math.PI / 4;
-        b.rotation.z = Math.PI / 4;
-        topperGroup.add(a, b);
+        const star = new THREE.Mesh(createStarGeometry(), mat);
+        topperGroup.add(star);
       } else if (decor.topper === "bow") {
-        const bowMat = new THREE.MeshStandardMaterial({ color: 0xb53f2f, roughness: 0.45 });
-        const left = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.055, 12, 24), bowMat);
-        left.position.x = -0.14;
-        left.rotation.y = 0.2;
+        const mat = new THREE.MeshStandardMaterial({ color: 0xb5302a, roughness: 0.4 });
+        const left = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.055, 14, 24), mat);
+        left.position.x = -0.15;
         const right = left.clone();
-        right.position.x = 0.14;
-        right.rotation.y = -0.2;
-        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), bowMat);
+        right.position.x = 0.15;
+        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 14), mat);
         topperGroup.add(left, right, knot);
       } else {
-        const cryMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff, metalness: 0.2, roughness: 0.1, emissive: 0xaad4ff, emissiveIntensity: 0.3
+        const mat = new THREE.MeshStandardMaterial({
+          color: 0xffffff, metalness: 0.25, roughness: 0.1, emissive: 0x99d1ff, emissiveIntensity: 0.45
         });
-        const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), cryMat);
-        topperGroup.add(c);
+        topperGroup.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), mat));
       }
     }
 
@@ -664,40 +804,87 @@
         ? [0xff595e, 0xffca3a, 0x8ac926, 0x1982c4, 0xff9f1c]
         : decor.lights === "cool"
         ? [0xdff4ff, 0xffffff]
-        : [0xffe08a, 0xffcf60];
+        : [0xffe08a, 0xffcb57];
 
-      const total = 44;
+      const total = 52;
       for (let i = 0; i < total; i++) {
-        const t = i / total;
-        const y = 0.72 + t * 2.55;
-        const radius = (1.42 * (1 - t * 0.72)) + 0.03;
-        const angle = i * 0.92;
+        const u = i / total;
+        const y = 0.72 + u * 2.55;
+        const r = getSurfaceRadius(y) + 0.06;
+        const a = u * Math.PI * 8.5 + 0.18;
         const col = palette[i % palette.length];
         const m = new THREE.MeshStandardMaterial({
-          color: col, emissive: col, emissiveIntensity: 1.0, roughness: 0.2
+          color: col, emissive: col, emissiveIntensity: 1.2, roughness: 0.15
         });
         lightMats.push(m);
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), m);
-        bulb.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.044, 10, 10), m);
+        bulb.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
         lightsGroup.add(bulb);
       }
     }
 
-    function makeGiftBox(colorHex, scale = 1) {
+    // Bambalina (esfera) detallada con casquillo metálico y arito
+    function createBauble(colorHex, size = 0.115) {
       const g = new THREE.Group();
-      const box = new THREE.Mesh(
-        new THREE.BoxGeometry(0.42 * scale, 0.36 * scale, 0.42 * scale),
-        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.45 })
+      const ball = new THREE.Mesh(
+        new THREE.SphereGeometry(size, 24, 24),
+        new THREE.MeshStandardMaterial({
+          color: colorHex,
+          metalness: 0.55,
+          roughness: 0.16,
+          emissive: colorHex,
+          emissiveIntensity: 0.08
+        })
       );
-      box.position.y = 0.18 * scale;
-      box.castShadow = true;
+      ball.castShadow = true;
 
-      const ribbonMat = new THREE.MeshStandardMaterial({ color: 0xe6c367, metalness: 0.55, roughness: 0.25 });
-      const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.44 * scale, 0.38 * scale, 0.07 * scale), ribbonMat);
-      r1.position.y = 0.18 * scale;
-      const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.07 * scale, 0.38 * scale, 0.44 * scale), ribbonMat);
-      r2.position.y = 0.18 * scale;
-      g.add(box, r1, r2);
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xebd07a, metalness: 0.9, roughness: 0.2 });
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(size * 0.3, size * 0.36, size * 0.32, 12), goldMat);
+      cap.position.y = size * 0.95;
+
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(size * 0.22, size * 0.05, 8, 16), goldMat);
+      ring.position.y = size * 1.18;
+
+      g.add(ball, cap, ring);
+      return g;
+    }
+
+    // Caja de regalo 3D con tapa sobresaliente, listones y moño doble
+    function makeGiftBox(colorHex, ribbonHex = 0xe8c36a, scale = 1) {
+      const g = new THREE.Group();
+      const w = 0.44 * scale;
+      const h = 0.34 * scale;
+      const d = 0.44 * scale;
+
+      const boxMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.42, metalness: 0.08 });
+      const ribMat = new THREE.MeshStandardMaterial({ color: ribbonHex, metalness: 0.65, roughness: 0.22 });
+
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), boxMat);
+      body.position.y = h / 2;
+      body.castShadow = true;
+      body.receiveShadow = true;
+
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(w * 1.07, h * 0.26, d * 1.07), boxMat);
+      lid.position.y = h * 0.95;
+      lid.castShadow = true;
+
+      const r1 = new THREE.Mesh(new THREE.BoxGeometry(w * 1.09, h * 1.1, w * 0.17), ribMat);
+      r1.position.y = h * 0.56;
+      const r2 = new THREE.Mesh(new THREE.BoxGeometry(w * 0.17, h * 1.1, d * 1.09), ribMat);
+      r2.position.y = h * 0.56;
+
+      // Moño 3D arriba
+      const bowLeft = new THREE.Mesh(new THREE.TorusGeometry(w * 0.16, w * 0.045, 10, 20), ribMat);
+      bowLeft.position.set(-w * 0.12, h * 1.16, 0);
+      bowLeft.rotation.y = Math.PI / 5;
+      bowLeft.rotation.z = 0.25;
+
+      const bowRight = new THREE.Mesh(new THREE.TorusGeometry(w * 0.16, w * 0.045, 10, 20), ribMat);
+      bowRight.position.set(w * 0.12, h * 1.16, 0);
+      bowRight.rotation.y = -Math.PI / 5;
+      bowRight.rotation.z = -0.25;
+
+      g.add(body, lid, r1, r2, bowLeft, bowRight);
       return g;
     }
 
@@ -705,41 +892,53 @@
       ornamentsGroup.clear();
       giftsGroup.clear();
 
-      // Esferas dinámicas según los deseos enviados
-      allWishes.forEach((w, idx) => {
-        const t = ((idx + 0.5) / Math.max(allWishes.length, 6)) * 0.85;
-        const y = 0.8 + (idx % 5) * 0.46 + (idx >= 15 ? 0.15 : 0);
-        const norm = (y - 0.55) / 2.9;
-        const radius = Math.max(0.28, 1.44 * (1 - norm * 0.72));
+      // Si hay pocos deseos, añadimos bambalinas base para que el árbol siempre luzca hermoso
+      const defaultPalette = ["#c0392b", "#d4a43f", "#e8b4bc", "#f5f3ea", "#c0392b", "#d4a43f", "#1e6f5c", "#3a6ea5", "#e8b4bc", "#d4a43f", "#c0392b", "#f5f3ea"];
+      const ornamentsData = allWishes.length >= 12
+        ? allWishes
+        : [...allWishes, ...defaultPalette.slice(0, 12 - allWishes.length).map((c) => ({ color: c }))];
+
+      ornamentsData.forEach((w, idx) => {
+        const rows = 4;
+        const row = idx % rows;
+        const y = [0.92, 1.48, 2.04, 2.62][row] + (Math.floor(idx / rows) % 2) * 0.11;
+        const r = getSurfaceRadius(y) + 0.06;
         const angle = idx * 2.39996;
-        const orb = new THREE.Mesh(
-          new THREE.SphereGeometry(0.115, 16, 16),
-          new THREE.MeshStandardMaterial({ color: w.color || "#b53f2f", metalness: 0.35, roughness: 0.22 })
-        );
-        orb.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
-        orb.castShadow = true;
-        ornamentsGroup.add(orb);
+        const size = row === 3 ? 0.095 : 0.118;
+        const bauble = createBauble(w.color || "#c0392b", size);
+        bauble.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
+        ornamentsGroup.add(bauble);
       });
 
-      // Si aún no hay deseos, mostramos 3 regalos decorativos suaves para que la base se vea viva
-      const giftSource = allWishes.length
-        ? allWishes.slice(0, 12)
-        : [{ color: "#b53f2f" }, { color: "#d4a43f" }, { color: "#e4b5b0" }];
+      // Regalos bien acomodados bajo el árbol
+      const giftList = allWishes.length
+        ? allWishes.slice(0, 10)
+        : [
+            { color: "#b5302a", photo: true },
+            { color: "#d4a43f" },
+            { color: "#1e6f5c" },
+            { color: "#e8b4bc" },
+            { color: "#3a6ea5" }
+          ];
 
-      giftSource.forEach((w, idx) => {
-        const angle = (idx / giftSource.length) * Math.PI * 2 + 0.4;
-        const dist = idx % 2 === 0 ? 1.55 : 1.92;
-        const scale = w.photo ? 1.15 : 0.88 + (idx % 3) * 0.12;
-        const gift = makeGiftBox(w.color || "#b53f2f", scale);
+      giftList.forEach((w, idx) => {
+        const angle = (idx / giftList.length) * Math.PI * 2 + 0.35;
+        const dist = idx % 2 === 0 ? 1.48 : 1.98;
+        const scale = w.photo ? 1.12 : 0.88 + (idx % 3) * 0.1;
+        const ribbon = (w.color === "#d4a43f" || w.color === "#f5f3ea") ? 0xb5302a : 0xebd07a;
+        const gift = makeGiftBox(w.color || "#b5302a", ribbon, scale);
         gift.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist);
-        gift.rotation.y = angle + 0.3;
+        gift.rotation.y = -angle + 0.4;
         giftsGroup.add(gift);
       });
     }
 
     function applyDecor() {
+      document.body.classList.toggle("theme-cream", decor.theme === "cream");
       tierMat.color.set(decor.treeColor);
       snowPoints.visible = !!decor.snow;
+      starPoints.visible = decor.theme !== "cream";
+      ambientLight.intensity = decor.theme === "cream" ? 0.95 : 0.68;
       buildTopper();
       buildLights();
       localStorage.setItem("getsemani_decor", JSON.stringify(decor));
@@ -747,6 +946,9 @@
     }
 
     function syncDecorUI() {
+      document.querySelectorAll("#themePicker .chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.theme === decor.theme);
+      });
       document.querySelectorAll("#treeColorPicker .color-dot").forEach((b) => {
         b.classList.toggle("active", b.dataset.tree.toLowerCase() === decor.treeColor.toLowerCase());
       });
@@ -765,16 +967,14 @@
     applyDecor();
     rebuildOrnamentsAndGifts();
 
-    // Arrastre táctil / mouse para girar el árbol
     let isDragging = false;
     let lastX = 0;
     wrap.addEventListener("pointerdown", (e) => { isDragging = true; lastX = e.clientX; });
     window.addEventListener("pointerup", () => { isDragging = false; });
     window.addEventListener("pointermove", (e) => {
       if (!isDragging) return;
-      const dx = e.clientX - lastX;
+      treeGroup.rotation.y += (e.clientX - lastX) * 0.012;
       lastX = e.clientX;
-      treeGroup.rotation.y += dx * 0.012;
     });
 
     window.addEventListener("resize", () => {
@@ -784,22 +984,21 @@
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     });
 
-    let clockTime = 0;
+    let tClock = 0;
     function animate() {
       requestAnimationFrame(animate);
-      clockTime += 0.016;
-      if (decor.spin && !isDragging) {
-        treeGroup.rotation.y += 0.0045;
-      }
-      topperGroup.rotation.y += 0.015;
+      tClock += 0.016;
+      if (decor.spin && !isDragging) treeGroup.rotation.y += 0.0042;
+      topperGroup.rotation.y += 0.016;
       lightMats.forEach((m, i) => {
-        m.emissiveIntensity = 0.55 + Math.sin(clockTime * 3 + i * 0.7) * 0.45;
+        m.emissiveIntensity = 0.65 + Math.sin(tClock * 3.1 + i * 0.65) * 0.55;
       });
       if (decor.snow) {
         const arr = snowGeo.attributes.position.array;
         for (let i = 0; i < snowCount; i++) {
-          arr[i * 3 + 1] -= 0.014;
-          if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 6;
+          arr[i * 3 + 1] -= 0.015;
+          arr[i * 3] += Math.sin(tClock + i) * 0.002;
+          if (arr[i * 3 + 1] < 0) arr[i * 3 + 1] = 6.5;
         }
         snowGeo.attributes.position.needsUpdate = true;
       }
@@ -823,7 +1022,7 @@
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
       el.textContent = d > 0
-        ? `Falta${d === 1 ? "" : "n"} ${d} día${d === 1 ? "" : "s"} y ${h} hora${h === 1 ? "" : "s"}`
+        ? `Falta${d === 1 ? "" : "n"} ${d} día${d === 1 ? "" : "s"} y ${h} h`
         : `Faltan ${h} h y ${m} min`;
     }
     setInterval(updateCountdown, 30000);
@@ -852,7 +1051,7 @@
       document.getElementById("mineList").innerHTML = mine.map((w) => `
         <div class="wish-card">
           <div class="wish-card-head">
-            <span class="orb-badge" style="background:${w.color || "#b53f2f"}"></span>
+            <span class="orb-badge" style="background:${w.color || "#c0392b"}"></span>
             <span>${escapeHtml(w.name)}</span>
           </div>
           <p>${escapeHtml(w.message)}</p>
@@ -874,7 +1073,7 @@
           ? allWishes.map((w) => `
               <div class="wish-card">
                 <div class="wish-card-head">
-                  <span class="orb-badge" style="background:${w.color || "#b53f2f"}"></span>
+                  <span class="orb-badge" style="background:${w.color || "#c0392b"}"></span>
                   <span>${escapeHtml(w.name)}</span>
                 </div>
                 <p>${escapeHtml(w.message)}</p>
@@ -902,11 +1101,13 @@
       showToast("Enlace copiado ✨");
     };
 
-    // Controles del editor de decoraciones
     async function saveDecorRemote() {
       try { await setDoc(doc(db, "config", "arbol"), decor); } catch {}
     }
 
+    document.querySelectorAll("#themePicker .chip").forEach((b) => {
+      b.onclick = () => { decor.theme = b.dataset.theme; applyDecor(); saveDecorRemote(); };
+    });
     document.querySelectorAll("#treeColorPicker .color-dot").forEach((b) => {
       b.onclick = () => { decor.treeColor = b.dataset.tree; applyDecor(); saveDecorRemote(); };
     });
@@ -919,7 +1120,6 @@
     document.getElementById("toggleSpinBtn").onclick = () => { decor.spin = !decor.spin; applyDecor(); saveDecorRemote(); };
     document.getElementById("toggleSnowBtn").onclick = () => { decor.snow = !decor.snow; applyDecor(); saveDecorRemote(); };
 
-    // Selector de color para esfera/regalo
     document.querySelectorAll("#colorPicker .color-dot").forEach((dot) => {
       dot.onclick = () => {
         document.querySelectorAll("#colorPicker .color-dot").forEach((d) => d.classList.remove("active"));
@@ -928,7 +1128,6 @@
       };
     });
 
-    // Comprimir foto
     document.getElementById("senderPhoto").onchange = (e) => {
       const file = e.target.files?.[0];
       const preview = document.getElementById("photoPreview");
@@ -950,7 +1149,6 @@
       reader.readAsDataURL(file);
     };
 
-    // Enviar deseo
     document.getElementById("submitWishBtn").onclick = async () => {
       const name = document.getElementById("senderName").value.trim();
       const message = document.getElementById("senderMsg").value.trim();
@@ -986,7 +1184,6 @@
       }
     };
 
-    // Escuchar deseos en tiempo real
     onSnapshot(query(collection(db, "deseos"), orderBy("createdAt", "asc")), (snap) => {
       allWishes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       updateStatusText();
@@ -994,7 +1191,6 @@
       if (document.getElementById("ownerModal").classList.contains("open")) renderOwnerView();
     });
 
-    // Escuchar decoración compartida del árbol
     onSnapshot(doc(db, "config", "arbol"), (snap) => {
       if (snap.exists()) {
         decor = { ...decor, ...snap.data() };
