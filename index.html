@@ -1,801 +1,894 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carta Navideña de Getsemani</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (Serif) y Inter (Sans-serif) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El árbol de Getsemaní Peraza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #efefe9;
+      --bg-bottom: #e5e5de;
+      --ink: #222320;
+      --muted: #5a5b55;
+      --card: #fafaf6;
+      --line: #d9d9d0;
+      --gold: #c99a3b;
+      --red: #b53f2f;
+      --blush: #e4b5b0;
+      --white-orb: #f7f6f0;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        crimson: {
-                            800: '#8B1E24',
-                            900: '#6B1218',
-                            950: '#4A0B10',
-                        },
-                        pine: {
-                            700: '#245943',
-                            800: '#1B4332',
-                            900: '#122E22',
-                        },
-                        gold: {
-                            300: '#F3E1A5',
-                            400: '#E5C665',
-                            500: '#D4AF37',
-                            600: '#A88924',
-                        },
-                        cream: {
-                            50: '#FDF8EE',
-                            100: '#F7EFE0',
-                            200: '#EDE0C8',
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <style>
-        /* Fondo cálido festivo */
-        body {
-            background: radial-gradient(circle at top, #8B1E24 0%, #4A0B10 52%, #1B4332 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f3f3ee 0%, var(--bg) 55%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
 
-        /* Canvas de nieve de fondo */
-        #snow-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding: 28px 22px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
 
-        /* Textura de papel pergamino */
-        .paper-card {
-            background-color: #FDF8EE;
-            background-image:
-                linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
-            background-size: 26px 26px;
-            box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.35);
-        }
+    /* Encabezado igual al diseño */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
 
-        /* Borde estilo correo aéreo navideño */
-        .postcard-border {
-            background: repeating-linear-gradient(
-                -45deg,
-                #8B1E24,
-                #8B1E24 12px,
-                #FDF8EE 12px,
-                #FDF8EE 22px,
-                #1B4332 22px,
-                #1B4332 34px,
-                #FDF8EE 34px,
-                #FDF8EE 44px
-            );
-            padding: 4px;
-        }
+    .eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 26px;
+      color: var(--ink);
+    }
 
-        /* Animaciones suaves */
-        @keyframes floatIn {
-            from { opacity: 0; transform: translateY(16px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-float-in {
-            animation: floatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+    .countdown {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: right;
+    }
 
-        @keyframes pulseGold {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
-            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
-        }
-        .btn-gold-glow:hover {
-            animation: pulseGold 1.8s infinite;
-        }
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(38px, 10.5vw, 50px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
 
-        /* Destellos de celebración */
-        @keyframes sparklePop {
-            0% { opacity: 1; transform: translate(0, 0) scale(1); }
-            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(180deg); }
-        }
-        .sparkle-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 60;
-            font-size: 1.25rem;
-            animation: sparklePop 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+    /* Área del árbol */
+    .tree-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 8px 0 10px;
+      min-height: 360px;
+    }
 
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1B4332; }
-        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
-    </style>
+    .tree-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.08));
+    }
+
+    .orb {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .orb:hover {
+      transform: scale(1.22);
+      filter: brightness(1.08);
+    }
+
+    .twinkle {
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    /* Textos inferiores */
+    .bottom-copy {
+      margin-top: 8px;
+    }
+
+    .status-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 7.6vw, 35px);
+      line-height: 1.12;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .status-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(27px, 7.2vw, 33px);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    /* Botones minimalistas */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      flex: 1 1 auto;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #f7f7f2;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #b9bab0;
+    }
+
+    .btn-small {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 20, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px 20px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 12px 0 6px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      outline: none;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .color-picker {
+      display: flex;
+      gap: 12px;
+      margin: 6px 0 4px;
+    }
+
+    .color-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .color-dot.active {
+      border-color: var(--ink);
+      transform: scale(1.1);
+    }
+
+    .file-input {
+      width: 100%;
+      font-size: 13px;
+      padding: 10px;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .wish-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .wish-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .orb-badge {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .wish-text {
+      font-size: 15px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 100;
+      display: none;
+    }
+  </style>
 </head>
-<body class="font-sans text-stone-800 antialiased relative">
-
-    <!-- Lienzo para la animación de nieve -->
-    <canvas id="snow-canvas"></canvas>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-10">
-
-        <!-- Barra Superior: Estado en vivo y Compartir -->
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-            <div id="connection-badge" class="flex items-center space-x-2 text-gold-300 text-xs sm:text-sm font-medium bg-black/30 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-gold-400/35">
-                <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                <span id="connection-text">Conectando al buzón...</span>
-            </div>
-
-            <button id="share-btn" type="button" class="flex items-center space-x-2 bg-gold-500 hover:bg-gold-400 text-crimson-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg transition transform active:scale-95">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-                </svg>
-                <span>Compartir enlace</span>
-            </button>
-        </div>
-
-        <!-- Encabezado Principal -->
-        <header class="postcard-border rounded-2xl shadow-2xl mb-8 animate-float-in">
-            <div class="bg-cream-50 rounded-xl p-6 sm:p-8 text-center relative overflow-hidden">
-                <div class="text-gold-500 text-2xl sm:text-3xl mb-2 select-none">✦ 🎄 ✦</div>
-                <p class="uppercase tracking-[0.22em] text-xs font-bold text-pine-800 mb-2">Feliz Navidad y Próspero Año Nuevo</p>
-                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-crimson-800 mb-3 leading-tight">
-                    Carta Navideña de Getsemani
-                </h1>
-                <p class="max-w-xl mx-auto text-stone-600 text-sm sm:text-base leading-relaxed italic font-serif">
-                    "Queridos amigos y familia: la Navidad se hace más especial con las palabras de quienes queremos. Déjame tu saludo, un deseo bonito o un recuerdo en este buzón mágico. ¡Gracias por ser parte de mi año!"
-                </p>
-                <div class="mt-4 inline-flex items-center space-x-2 text-xs font-semibold text-crimson-900 bg-cream-200/80 px-4 py-1.5 rounded-full border border-gold-500/40">
-                    <span>💌 Deseos recibidos:</span>
-                    <span id="total-count" class="text-base font-bold text-crimson-800">0</span>
-                </div>
-            </div>
-        </header>
-
-        <!-- Alerta de Error de Firebase (solo visible si falta crear Firestore o permisos) -->
-        <div id="firebase-error-banner" class="hidden mb-6 paper-card rounded-2xl p-4 sm:p-5 border-2 border-crimson-800/70 text-crimson-950 animate-float-in">
-            <div class="flex items-start space-x-3">
-                <span class="text-2xl">⚠️</span>
-                <div class="text-sm">
-                    <h3 class="font-bold text-crimson-800 mb-1">Aún no se pudo conectar con Firestore</h3>
-                    <p id="firebase-error-detail" class="text-stone-700 leading-relaxed">
-                        Asegúrate de haber creado <strong>Firestore Database</strong> en tu consola de Firebase y haber seleccionado el <strong>modo de prueba</strong> en las reglas de seguridad.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Navegación por Pestañas -->
-        <nav class="flex justify-center space-x-2 sm:space-x-3 mb-8 bg-black/30 backdrop-blur-md p-1.5 rounded-2xl max-w-md mx-auto border border-gold-400/35">
-            <button id="tab-write" type="button" class="flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 bg-gold-500 text-crimson-950 shadow-md">
-                <span>✍️</span>
-                <span>Escribir Carta</span>
-            </button>
-            <button id="tab-wall" type="button" class="flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-300 text-cream-100 hover:bg-white/10">
-                <span>📬</span>
-                <span>Buzón de Deseos</span>
-            </button>
-        </nav>
-
-        <!-- VISTA 1: ESCRIBIR CARTA -->
-        <main id="view-write" class="animate-float-in">
-            <div class="paper-card rounded-2xl p-6 sm:p-10 relative border-2 border-gold-500/45">
-                <!-- Sello Postal Decorativo -->
-                <div class="hidden sm:flex absolute top-6 right-6 w-20 h-24 border-2 border-dashed border-crimson-800/60 bg-cream-100 rounded-md flex-col items-center justify-center text-center rotate-6 shadow-sm">
-                    <span class="text-2xl">🎅</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-crimson-800 mt-1">Correo<br>Navideño</span>
-                </div>
-
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine-800 mb-1">Escribe tu postal</h2>
-                <p class="text-stone-500 text-sm mb-6">Tu mensaje se guardará en vivo en el buzón de Getsemani.</p>
-
-                <form id="wish-form" class="space-y-5">
-                    <!-- Nombre del remitente -->
-                    <div>
-                        <label for="sender-name" class="block text-xs font-bold uppercase tracking-wider text-pine-800 mb-1.5">Tu Nombre *</label>
-                        <input type="text" id="sender-name" required maxlength="60" placeholder="Ej: María Pérez"
-                            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/40 outline-none transition text-stone-800 placeholder-stone-400">
-                    </div>
-
-                    <!-- Selector de sellos navideños -->
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-pine-800 mb-2">Elige un sello navideño</label>
-                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5" id="stamp-selector">
-                            <button type="button" data-stamp="🎄" class="stamp-option flex flex-col items-center justify-center py-2.5 rounded-xl border-2 border-gold-500 bg-gold-300/30 transition transform active:scale-95">
-                                <span class="text-2xl">🎄</span>
-                                <span class="text-[10px] font-bold text-pine-900 mt-1">Árbol</span>
-                            </button>
-                            <button type="button" data-stamp="⭐" class="stamp-option flex flex-col items-center justify-center py-2.5 rounded-xl border-2 border-cream-200 bg-white hover:border-gold-400 transition transform active:scale-95">
-                                <span class="text-2xl">⭐</span>
-                                <span class="text-[10px] font-bold text-pine-900 mt-1">Estrella</span>
-                            </button>
-                            <button type="button" data-stamp="🎅" class="stamp-option flex flex-col items-center justify-center py-2.5 rounded-xl border-2 border-cream-200 bg-white hover:border-gold-400 transition transform active:scale-95">
-                                <span class="text-2xl">🎅</span>
-                                <span class="text-[10px] font-bold text-pine-900 mt-1">Santa</span>
-                            </button>
-                            <button type="button" data-stamp="🎁" class="stamp-option flex flex-col items-center justify-center py-2.5 rounded-xl border-2 border-cream-200 bg-white hover:border-gold-400 transition transform active:scale-95">
-                                <span class="text-2xl">🎁</span>
-                                <span class="text-[10px] font-bold text-pine-900 mt-1">Regalo</span>
-                            </button>
-                            <button type="button" data-stamp="❄️" class="stamp-option flex flex-col items-center justify-center py-2.5 rounded-xl border-2 border-cream-200 bg-white hover:border-gold-400 transition transform active:scale-95">
-                                <span class="text-2xl">❄️</span>
-                                <span class="text-[10px] font-bold text-pine-900 mt-1">Nieve</span>
-                            </button>
-                            <button type="button" data-stamp="🔔" class="stamp-option flex flex-col items-center justify-center py-2.5 rounded-xl border-2 border-cream-200 bg-white hover:border-gold-400 transition transform active:scale-95">
-                                <span class="text-2xl">🔔</span>
-                                <span class="text-[10px] font-bold text-pine-900 mt-1">Campana</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Mensaje -->
-                    <div>
-                        <label for="sender-message" class="block text-xs font-bold uppercase tracking-wider text-pine-800 mb-1.5">Tu mensaje de buenos deseos *</label>
-                        <textarea id="sender-message" required rows="4" maxlength="600" placeholder="Escribe aquí tus deseos de Navidad para Getsemani..."
-                            class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-400/40 outline-none transition text-stone-800 placeholder-stone-400 resize-none"></textarea>
-                    </div>
-
-                    <!-- Botón Enviar -->
-                    <button id="submit-btn" type="submit" class="btn-gold-glow w-full bg-crimson-800 hover:bg-crimson-900 text-cream-50 font-bold text-base py-4 rounded-xl shadow-lg border-2 border-gold-500/70 flex items-center justify-center space-x-2 transition transform active:scale-[0.98]">
-                        <span>Enviar deseo al buzón</span>
-                        <span class="text-xl">✉️</span>
-                    </button>
-                </form>
-            </div>
-        </main>
-
-        <!-- VISTA 2: BUZÓN DE DESEOS -->
-        <section id="view-wall" class="hidden animate-float-in">
-            <!-- Barra de filtros + Modo Anfitrión -->
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-6 bg-black/30 backdrop-blur-md p-3 rounded-2xl border border-gold-400/35">
-                <div class="flex items-center space-x-2 w-full sm:w-auto">
-                    <button type="button" data-filter="all" class="filter-btn flex-1 sm:flex-none px-4 py-2 rounded-full text-xs font-bold bg-gold-500 text-crimson-950 whitespace-nowrap transition">
-                        Todos (<span id="count-all">0</span>)
-                    </button>
-                    <button type="button" data-filter="fav" class="filter-btn flex-1 sm:flex-none px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-cream-100 hover:bg-white/20 whitespace-nowrap transition">
-                        Favoritos ❤️ (<span id="count-fav">0</span>)
-                    </button>
-                </div>
-
-                <label class="flex items-center space-x-2 cursor-pointer text-xs font-semibold text-gold-300 bg-pine-900/85 px-3.5 py-2 rounded-full border border-gold-400/35 select-none">
-                    <input type="checkbox" id="host-mode-toggle" class="accent-gold-500 w-4 h-4 rounded">
-                    <span>Modo Anfitrión (Getsemani)</span>
-                </label>
-            </div>
-
-            <!-- Estado de carga -->
-            <div id="wishes-loading" class="paper-card rounded-2xl p-10 text-center border border-gold-500/40">
-                <div class="text-4xl mb-2 animate-bounce">🎄</div>
-                <p class="font-serif text-lg text-pine-800">Abriendo el buzón navideño...</p>
-            </div>
-
-            <!-- Estado vacío -->
-            <div id="wishes-empty" class="hidden paper-card rounded-2xl p-10 text-center border border-gold-500/40">
-                <div class="text-5xl mb-3">📭</div>
-                <h3 class="font-serif text-xl font-bold text-pine-800 mb-1">Aún no hay cartas aquí</h3>
-                <p class="text-stone-500 text-sm mb-4">¡Sé el primero en enviar un hermoso deseo de Navidad para Getsemani!</p>
-                <button type="button" id="empty-write-btn" class="bg-crimson-800 text-cream-50 font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-crimson-900 transition">
-                    Escribir una carta
-                </button>
-            </div>
-
-            <!-- Cuadrícula de cartas -->
-            <div id="wishes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-        </section>
-
-        <!-- Pie de página -->
-        <footer class="text-center mt-10 pb-6 text-cream-200/80 text-xs">
-            <p>Hecho con cariño para la Navidad de Getsemani 🎄✨</p>
-        </footer>
+<body>
+  <div class="app">
+    <div>
+      <div class="top-bar">
+        <span class="eyebrow">Abeto</span>
+        <span class="countdown" id="countdownText">Cargando...</span>
+      </div>
+      <h1 class="title">El árbol de<br />Getsemaní Peraza</h1>
     </div>
 
-    <!-- Modal para leer carta completa -->
-    <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="postcard-border rounded-2xl max-w-lg w-full shadow-2xl animate-float-in">
-            <div class="paper-card rounded-xl p-6 sm:p-8 relative">
-                <button id="close-modal" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-cream-200 hover:bg-gold-300 text-crimson-900 font-bold flex items-center justify-center transition">✕</button>
-                <div class="flex items-center space-x-3 mb-4 pr-8">
-                    <span id="modal-stamp" class="text-4xl bg-cream-200 p-2 rounded-xl border border-gold-500/50">🎄</span>
-                    <div>
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-pine-800">Postal Navideña de</p>
-                        <h3 id="modal-name" class="font-serif text-2xl font-bold text-crimson-800 leading-tight">Nombre</h3>
-                    </div>
-                </div>
-                <div class="border-t border-b border-gold-500/40 py-5 my-4 max-h-64 overflow-y-auto">
-                    <p id="modal-message" class="font-serif text-lg text-stone-800 leading-relaxed whitespace-pre-wrap"></p>
-                </div>
-                <div class="flex justify-between items-center text-xs text-stone-500">
-                    <span id="modal-date">Fecha</span>
-                    <button id="modal-like-btn" type="button" class="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-cream-200 hover:bg-crimson-800 hover:text-white transition font-bold text-crimson-900">
-                        <span id="modal-like-icon">🤍</span>
-                        <span id="modal-like-text">Me gusta</span>
-                    </button>
-                </div>
-            </div>
+    <div class="tree-stage">
+      <svg class="tree-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" id="treeSvg">
+        <defs>
+          <radialGradient id="baseGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="75%" stop-color="#f2f3ee" />
+            <stop offset="100%" stop-color="#dfe2e8" />
+          </radialGradient>
+          <linearGradient id="tierGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e5e5df" />
+            <stop offset="35%" stop-color="#fbfbf7" />
+            <stop offset="70%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#e0e0da" />
+          </linearGradient>
+          <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f4d47c" />
+            <stop offset="100%" stop-color="#b8892b" />
+          </linearGradient>
+          <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.08" />
+          </filter>
+        </defs>
+
+        <!-- Base nevada circular -->
+        <ellipse cx="180" cy="300" rx="165" ry="44" fill="url(#baseGrad)" />
+        <ellipse cx="180" cy="296" rx="162" ry="38" fill="#ffffff" opacity="0.65" />
+
+        <!-- Tronco -->
+        <rect x="169" y="258" width="22" height="36" rx="4" fill="#4a311e" />
+
+        <!-- Niveles del abeto blanco -->
+        <g filter="url(#softShadow)">
+          <path d="M84,250 C110,272 250,272 276,250 L248,214 C210,232 150,232 112,214 Z" fill="url(#tierGrad)" />
+          <path d="M98,216 C126,236 234,236 262,216 L235,180 C200,196 160,196 125,180 Z" fill="url(#tierGrad)" />
+          <path d="M112,184 C136,200 224,200 248,184 L222,148 C196,162 164,162 138,148 Z" fill="url(#tierGrad)" />
+          <path d="M128,152 C148,165 212,165 232,152 L208,118 C188,128 172,128 152,118 Z" fill="url(#tierGrad)" />
+          <path d="M144,122 C160,132 200,132 216,122 L195,88 C184,94 176,94 165,88 Z" fill="url(#tierGrad)" />
+          <path d="M159,92 C170,98 190,98 201,92 L180,52 Z" fill="url(#tierGrad)" />
+        </g>
+
+        <!-- Guirnaldas doradas -->
+        <path d="M154,96 Q180,114 206,96" fill="none" stroke="#e8c36a" stroke-width="2" />
+        <path d="M132,144 Q180,170 228,144" fill="none" stroke="#e8c36a" stroke-width="2" />
+        <path d="M110,196 Q180,228 250,196" fill="none" stroke="#e8c36a" stroke-width="2" />
+        <path d="M92,244 Q180,276 268,244" fill="none" stroke="#e8c36a" stroke-width="2" />
+
+        <!-- Lucecitas cálidas -->
+        <g id="lightsLayer"></g>
+
+        <!-- Estrella dorada -->
+        <polygon class="twinkle"
+          points="180,26 186,42 203,42 189,52 194,68 180,58 166,68 171,52 157,42 174,42"
+          fill="url(#goldStar)" />
+
+        <!-- Adornos (esferas) dinámicos agregados por los invitados -->
+        <g id="ornamentsLayer"></g>
+
+        <!-- Regalos en la base -->
+        <g id="giftsLayer"></g>
+      </svg>
+    </div>
+
+    <div class="bottom-copy">
+      <p class="status-main" id="statusMain">Todavía no hay regalos.</p>
+      <p class="status-sub" id="statusSub">Se abren el 25 de diciembre.</p>
+
+      <div class="actions">
+        <button class="btn" id="openSendBtn">Dejar un adorno y deseo</button>
+        <button class="btn btn-outline" id="openMineBtn" style="display:none;">Ver mi deseo</button>
+      </div>
+
+      <div class="footer-links">
+        <button class="link-btn" id="shareBtn">Compartir árbol</button>
+        <button class="link-btn" id="ownerBtn">🔒 Soy Getsemaní</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Enviar deseo / adorno -->
+  <div class="modal-backdrop" id="sendModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title">Deja tu regalo</h2>
+        <button class="close-btn" data-close="sendModal">&times;</button>
+      </div>
+      <p class="note">Tu adorno aparecerá ahora en el árbol, pero tu mensaje y foto permanecerán en secreto hasta el 25 de diciembre. Solo tú y Getsemaní podrán verlo.</p>
+
+      <label for="senderName">Tu nombre</label>
+      <input type="text" id="senderName" placeholder="Ej. Sofía, tu prima, etc." maxlength="50" />
+
+      <label for="senderMsg">Tu buen deseo</label>
+      <textarea id="senderMsg" placeholder="Escribe unas palabras lindas para Getsemaní..."></textarea>
+
+      <label>Elige el color de tu esfera</label>
+      <div class="color-picker" id="colorPicker">
+        <button type="button" class="color-dot active" data-color="#b53f2f" style="background:#b53f2f"></button>
+        <button type="button" class="color-dot" data-color="#d4a43f" style="background:#d4a43f"></button>
+        <button type="button" class="color-dot" data-color="#e4b5b0" style="background:#e4b5b0"></button>
+        <button type="button" class="color-dot" data-color="#f5f3ea" style="background:#f5f3ea"></button>
+      </div>
+
+      <label for="senderPhoto">Foto opcional (regalo bajo el árbol)</label>
+      <input type="file" id="senderPhoto" accept="image/*" class="file-input" />
+      <img id="photoPreview" class="preview-img" style="display:none;" alt="Vista previa" />
+
+      <div class="actions" style="margin-top:18px;">
+        <button class="btn" id="submitWishBtn">Colgar en el árbol</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Ver mi propio deseo -->
+  <div class="modal-backdrop" id="mineModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title">Tu envío</h2>
+        <button class="close-btn" data-close="mineModal">&times;</button>
+      </div>
+      <p class="note">Por privacidad, solo puedes ver el deseo que enviaste desde este teléfono. Los demás mensajes son secretos hasta el 25.</p>
+      <div id="mineList"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Modo Getsemaní -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title">Árbol de Getsemaní</h2>
+        <button class="close-btn" data-close="ownerModal">&times;</button>
+      </div>
+      <div id="ownerLoginBox">
+        <p class="note">Ingresa la clave secreta para abrir los regalos cuando sea 25 de diciembre.</p>
+        <label for="ownerPass">Clave secreta</label>
+        <input type="password" id="ownerPass" placeholder="Escribe la clave" />
+        <div class="actions" style="margin-top:14px;">
+          <button class="btn" id="ownerLoginBtn">Entrar</button>
         </div>
+      </div>
+      <div id="ownerUnlockedBox" style="display:none;"></div>
     </div>
+  </div>
 
-    <!-- Modal de confirmación para eliminar (sin usar confirm()) -->
-    <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="paper-card rounded-2xl max-w-sm w-full p-6 border-2 border-crimson-800/60 shadow-2xl text-center animate-float-in">
-            <div class="text-4xl mb-2">🗑️</div>
-            <h3 class="font-serif text-xl font-bold text-crimson-800 mb-2">¿Eliminar esta carta?</h3>
-            <p class="text-stone-600 text-sm mb-5">Esta acción borrará el deseo del buzón de forma permanente.</p>
-            <div class="flex space-x-3">
-                <button id="cancel-delete-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-100 text-stone-800 font-bold text-sm transition">
-                    Cancelar
-                </button>
-                <button id="confirm-delete-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-900 text-white font-bold text-sm transition">
-                    Sí, eliminar
-                </button>
-            </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Tu configuración de Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyDXob3jHv7b8O3vph_RVeUCQHxQ0vYQrfs",
+      authDomain: "carta-getsemani.firebaseapp.com",
+      projectId: "carta-getsemani",
+      storageBucket: "carta-getsemani.firebasestorage.app",
+      messagingSenderId: "1051206392693",
+      appId: "1:1051206392693:web:e76d389fb8761167c1113c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Clave secreta para que solo Getsemaní pueda abrir los regalos el 25
+    const OWNER_KEY = "getsemani25";
+
+    // Fecha de apertura: 25 de diciembre de 2026 a las 00:00
+    const REVEAL_DATE = new Date("2026-12-25T00:00:00-04:00").getTime();
+
+    // Identificador local para que cada persona vea SOLO lo que ella envió
+    let clientId = localStorage.getItem("getsemani_tree_cid");
+    if (!clientId) {
+      clientId = "u_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem("getsemani_tree_cid", clientId);
+    }
+
+    let allWishes = [];
+    let selectedColor = "#b53f2f";
+    let photoBase64 = "";
+    let isOwnerUnlocked = sessionStorage.getItem("getsemani_owner") === "1";
+
+    // Posiciones fijas elegantes para las esferas en el abeto
+    const ORB_SLOTS = [
+      [172, 102], [194, 104], [156, 134], [184, 132], [208, 136],
+      [142, 166], [168, 162], [196, 166], [220, 164],
+      [124, 198], [154, 196], [182, 194], [210, 198], [236, 196],
+      [112, 232], [140, 228], [168, 230], [198, 228], [226, 232], [250, 230],
+      [104, 256], [134, 258], [166, 260], [196, 258], [226, 258], [254, 256]
+    ];
+
+    const GIFT_SLOTS = [
+      [96, 286], [244, 286], [122, 296], [218, 296], [70, 294], [268, 294]
+    ];
+
+    // Dibujar lucecitas cálidas en las guirnaldas
+    const lightsLayer = document.getElementById("lightsLayer");
+    const LIGHT_PTS = [
+      [162, 101], [176, 106], [190, 105], [200, 100],
+      [142, 150], [158, 156], [176, 159], [196, 158], [214, 152],
+      [122, 204], [144, 212], [168, 216], [192, 216], [216, 211], [238, 203],
+      [106, 250], [132, 258], [162, 262], [192, 262], [222, 258], [250, 250]
+    ];
+    LIGHT_PTS.forEach(([x, y], i) => {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", x);
+      c.setAttribute("cy", y);
+      c.setAttribute("r", 3);
+      c.setAttribute("fill", "#ffe49e");
+      c.setAttribute("class", "twinkle");
+      c.style.animationDelay = `${(i % 5) * 0.45}s`;
+      lightsLayer.appendChild(c);
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = REVEAL_DATE - now;
+      const el = document.getElementById("countdownText");
+      if (diff <= 0) {
+        el.textContent = "¡Ya es 25!";
+        return true;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      if (d > 0) {
+        el.textContent = `Falta${d === 1 ? "" : "n"} ${d} día${d === 1 ? "" : "s"} y ${h} hora${h === 1 ? "" : "s"}`;
+      } else {
+        el.textContent = `Faltan ${h} h y ${m} min`;
+      }
+      return false;
+    }
+
+    setInterval(updateCountdown, 30000);
+    updateCountdown();
+
+    function renderTree() {
+      const ornamentsLayer = document.getElementById("ornamentsLayer");
+      const giftsLayer = document.getElementById("giftsLayer");
+      ornamentsLayer.innerHTML = "";
+      giftsLayer.innerHTML = "";
+
+      const count = allWishes.length;
+      const statusMain = document.getElementById("statusMain");
+      const statusSub = document.getElementById("statusSub");
+      const revealed = Date.now() >= REVEAL_DATE;
+
+      if (count === 0) {
+        statusMain.textContent = "Todavía no hay regalos.";
+      } else if (count === 1) {
+        statusMain.textContent = "Ya hay 1 regalo en el árbol.";
+      } else {
+        statusMain.textContent = `Ya hay ${count} regalos en el árbol.`;
+      }
+      statusSub.textContent = revealed
+        ? "¡Feliz Navidad! Ya se pueden abrir."
+        : "Se abren el 25 de diciembre.";
+
+      // Mostrar botón "Ver mi deseo" si este teléfono ya envió al menos uno
+      const mine = allWishes.filter((w) => w.clientId === clientId);
+      document.getElementById("openMineBtn").style.display = mine.length ? "inline-flex" : "none";
+
+      // Renderizar esferas
+      allWishes.forEach((w, idx) => {
+        const [x, y] = ORB_SLOTS[idx % ORB_SLOTS.length];
+        const jx = idx >= ORB_SLOTS.length ? ((idx * 7) % 10) - 5 : 0;
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", x + jx);
+        c.setAttribute("cy", y);
+        c.setAttribute("r", 7.5);
+        c.setAttribute("fill", w.color || "#b53f2f");
+        c.setAttribute("stroke", "rgba(0,0,0,0.12)");
+        c.setAttribute("stroke-width", "1");
+        c.setAttribute("class", "orb");
+        c.addEventListener("click", () => {
+          if (w.clientId === clientId) {
+            openModal("mineModal");
+            renderMine();
+          } else if (isOwnerUnlocked && Date.now() >= REVEAL_DATE) {
+            openModal("ownerModal");
+            renderOwnerView();
+          } else {
+            showToast("Este adorno es secreto hasta el 25 de diciembre ✨");
+          }
+        });
+        ornamentsLayer.appendChild(c);
+      });
+
+      // Renderizar cajitas de regalo para quienes subieron foto
+      const withPhotos = allWishes.filter((w) => w.photo);
+      withPhotos.slice(0, GIFT_SLOTS.length).forEach((w, idx) => {
+        const [x, y] = GIFT_SLOTS[idx];
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "orb");
+        g.innerHTML = `
+          <rect x="${x}" y="${y}" width="22" height="18" rx="3" fill="${w.color || "#b53f2f"}" opacity="0.95" />
+          <rect x="${x + 9}" y="${y}" width="4" height="18" fill="#f2d68a" />
+          <rect x="${x}" y="${y + 7}" width="22" height="4" fill="#f2d68a" />
+        `;
+        g.addEventListener("click", () => {
+          if (w.clientId === clientId) {
+            openModal("mineModal");
+            renderMine();
+          } else if (isOwnerUnlocked && Date.now() >= REVEAL_DATE) {
+            openModal("ownerModal");
+            renderOwnerView();
+          } else {
+            showToast("Este regalo se abre el 25 de diciembre 🎁");
+          }
+        });
+        giftsLayer.appendChild(g);
+      });
+    }
+
+    function renderMine() {
+      const list = document.getElementById("mineList");
+      const mine = allWishes.filter((w) => w.clientId === clientId);
+      if (!mine.length) {
+        list.innerHTML = `<p class="note">Aún no has enviado un deseo desde este teléfono.</p>`;
+        return;
+      }
+      list.innerHTML = mine.map((w) => `
+        <div class="wish-card">
+          <div class="wish-card-head">
+            <span class="orb-badge" style="background:${w.color || "#b53f2f"}"></span>
+            <span>${escapeHtml(w.name)}</span>
+          </div>
+          <p class="wish-text">${escapeHtml(w.message)}</p>
+          ${w.photo ? `<img class="preview-img" src="${w.photo}" alt="Foto adjunta" />` : ""}
         </div>
-    </div>
+      `).join("");
+    }
 
-    <!-- Notificación Toast -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-pine-900 text-gold-300 border border-gold-400/60 px-5 py-3 rounded-full shadow-2xl font-bold text-xs sm:text-sm flex items-center space-x-2 max-w-[90vw] text-center">
-        <span id="toast-icon">✨</span>
-        <span id="toast-text">Mensaje</span>
-    </div>
+    function renderOwnerView() {
+      const loginBox = document.getElementById("ownerLoginBox");
+      const unlockedBox = document.getElementById("ownerUnlockedBox");
+      if (!isOwnerUnlocked) {
+        loginBox.style.display = "block";
+        unlockedBox.style.display = "none";
+        return;
+      }
+      loginBox.style.display = "none";
+      unlockedBox.style.display = "block";
 
-    <!-- Animación de Nieve en Canvas -->
-    <script>
-        (function initSnow() {
-            const canvas = document.getElementById('snow-canvas');
-            const ctx = canvas.getContext('2d');
-            let width, height, flakes = [];
+      if (Date.now() < REVEAL_DATE) {
+        unlockedBox.innerHTML = `
+          <p class="note">¡Hola, Getsemaní! Tienes <strong>${allWishes.length}</strong> regalo${allWishes.length === 1 ? "" : "s"} esperando en tu árbol. Por la sorpresa, se desbloquearán automáticamente el <strong>25 de diciembre a las 00:00</strong>.</p>
+          <div class="actions" style="margin-top:16px;">
+            <button class="btn btn-outline btn-small" id="ownerLogoutBtn">Cerrar sesión</button>
+          </div>
+        `;
+      } else if (allWishes.length === 0) {
+        unlockedBox.innerHTML = `<p class="note">¡Feliz Navidad, Getsemaní! Todavía no han llegado regalos.</p>`;
+      } else {
+        unlockedBox.innerHTML = `
+          <p class="note">¡Feliz Navidad, Getsemaní! Aquí tienes todos los regalos que dejaron en tu árbol (${allWishes.length}):</p>
+          ${allWishes.map((w) => `
+            <div class="wish-card">
+              <div class="wish-card-head">
+                <span class="orb-badge" style="background:${w.color || "#b53f2f"}"></span>
+                <span>${escapeHtml(w.name)}</span>
+              </div>
+              <p class="wish-text">${escapeHtml(w.message)}</p>
+              ${w.photo ? `<img class="preview-img" src="${w.photo}" alt="Regalo de ${escapeHtml(w.name)}" />` : ""}
+            </div>
+          `).join("")}
+          <div class="actions" style="margin-top:16px;">
+            <button class="btn btn-outline btn-small" id="ownerLogoutBtn">Cerrar sesión</button>
+          </div>
+        `;
+      }
 
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-
-            function createFlakes() {
-                flakes = [];
-                const count = Math.min(Math.floor(window.innerWidth / 12), 75);
-                for (let i = 0; i < count; i++) {
-                    flakes.push({
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        r: Math.random() * 2.5 + 1,
-                        d: Math.random() * 0.75 + 0.3,
-                        wind: Math.random() * 0.5 - 0.25,
-                        opacity: Math.random() * 0.55 + 0.25
-                    });
-                }
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, width, height);
-                for (let i = 0; i < flakes.length; i++) {
-                    const f = flakes[i];
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 250, 235, ${f.opacity})`;
-                    ctx.fill();
-
-                    f.y += f.d;
-                    f.x += f.wind + Math.sin(f.y * 0.01) * 0.2;
-
-                    if (f.y > height) {
-                        f.y = -5;
-                        f.x = Math.random() * width;
-                    }
-                    if (f.x > width) f.x = 0;
-                    if (f.x < 0) f.x = width;
-                }
-                requestAnimationFrame(draw);
-            }
-
-            window.addEventListener('resize', () => { resize(); createFlakes(); });
-            window.addEventListener('load', () => { resize(); createFlakes(); draw(); });
-        })();
-    </script>
-
-    <!-- Lógica Principal con Firebase Firestore (CDN ESM 10.12.2) -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getFirestore,
-            collection,
-            addDoc,
-            updateDoc,
-            deleteDoc,
-            doc,
-            query,
-            orderBy,
-            onSnapshot,
-            serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-        // Configuración exacta de Firebase de Getsemani
-        const firebaseConfig = {
-            apiKey: "AIzaSyDXob3jHv7b8O3vph_RVeUCQHxQ0vYQrfs",
-            authDomain: "carta-getsemani.firebaseapp.com",
-            projectId: "carta-getsemani",
-            storageBucket: "carta-getsemani.firebasestorage.app",
-            messagingSenderId: "1051206392693",
-            appId: "1:1051206392693:web:e76d389fb8761167c1113c"
+      const logoutBtn = document.getElementById("ownerLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.onclick = () => {
+          isOwnerUnlocked = false;
+          sessionStorage.removeItem("getsemani_owner");
+          renderOwnerView();
         };
+      }
+    }
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const deseosRef = collection(db, "deseos");
+    function escapeHtml(str = "") {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
-        let wishes = [];
-        let selectedStamp = "🎄";
-        let currentFilter = "all";
-        let hostMode = false;
-        let activeModalWishId = null;
-        let pendingDeleteId = null;
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-        // Elementos del DOM
-        const connectionDot = document.getElementById("connection-dot");
-        const connectionText = document.getElementById("connection-text");
-        const errorBanner = document.getElementById("firebase-error-banner");
-        const errorDetail = document.getElementById("firebase-error-detail");
-        const loadingState = document.getElementById("wishes-loading");
-        const emptyState = document.getElementById("wishes-empty");
-        const grid = document.getElementById("wishes-grid");
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
 
-        // Toast helper
-        let toastTimer = null;
-        function showToast(text, icon = "✨") {
-            const toast = document.getElementById("toast");
-            document.getElementById("toast-text").textContent = text;
-            document.getElementById("toast-icon").textContent = icon;
-            toast.classList.remove("hidden");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
-        }
+    document.getElementById("openSendBtn").onclick = () => openModal("sendModal");
+    document.getElementById("openMineBtn").onclick = () => { renderMine(); openModal("mineModal"); };
+    document.getElementById("ownerBtn").onclick = () => { renderOwnerView(); openModal("ownerModal"); };
 
-        // Efecto de destellos/confeti navideño al enviar
-        function launchSparkles(originEl) {
-            const rect = originEl.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const symbols = ["✨", "🎄", "⭐", "❤️", "❄️", "🎁"];
+    document.getElementById("shareBtn").onclick = async () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "El árbol de Getsemaní Peraza", text: "Deja un adorno y un buen deseo en el árbol de Getsemaní 🎄", url });
+          return;
+        } catch {}
+      }
+      await navigator.clipboard.writeText(url);
+      showToast("Enlace copiado para compartir ✨");
+    };
 
-            for (let i = 0; i < 18; i++) {
-                const el = document.createElement("span");
-                el.className = "sparkle-particle";
-                el.textContent = symbols[i % symbols.length];
-                const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
-                const dist = 60 + Math.random() * 110;
-                el.style.left = `${cx}px`;
-                el.style.top = `${cy}px`;
-                el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-                el.style.setProperty("--ty", `${Math.sin(angle) * dist - 40}px`);
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 1000);
-            }
-        }
+    // Selector de color de esfera
+    document.querySelectorAll(".color-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        document.querySelectorAll(".color-dot").forEach((d) => d.classList.remove("active"));
+        dot.classList.add("active");
+        selectedColor = dot.dataset.color;
+      });
+    });
 
-        // Mostrar error claro si Firestore no está listo o faltan permisos
-        function handleFirestoreError(err) {
-            console.error("Error de Firestore:", err);
-            connectionDot.className = "w-2 h-2 rounded-full bg-red-400";
-            connectionText.textContent = "Error de conexión";
-            loadingState.classList.add("hidden");
-            errorBanner.classList.remove("hidden");
+    // Comprimir foto para guardarla en Firestore sin necesitar Storage
+    document.getElementById("senderPhoto").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      const preview = document.getElementById("photoPreview");
+      if (!file) { photoBase64 = ""; preview.style.display = "none"; return; }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 720;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          photoBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          preview.src = photoBase64;
+          preview.style.display = "block";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
 
-            const code = err?.code || "";
-            if (code === "permission-denied") {
-                errorDetail.innerHTML = 'Las reglas de seguridad de tu <strong>Firestore Database</strong> están bloqueando el acceso. Entra a Firebase → Firestore Database → <strong>Reglas</strong> y asegúrate de activar el modo de prueba.';
-            } else if (code === "not-found" || code === "failed-precondition") {
-                errorDetail.innerHTML = 'Aún no se ha creado la base de datos en tu proyecto <strong>carta-getsemani</strong>. Entra a Firebase → <strong>Bases de datos y almacenamiento → Firestore Database</strong> y pulsa <strong>Crear base de datos</strong>.';
-            } else {
-                errorDetail.textContent = `Detalle: ${err?.message || "No se pudo conectar con la base de datos."}`;
-            }
-        }
-
-        // Cambio de pestañas
-        const tabWrite = document.getElementById("tab-write");
-        const tabWall = document.getElementById("tab-wall");
-        const viewWrite = document.getElementById("view-write");
-        const viewWall = document.getElementById("view-wall");
-
-        function switchTab(tab) {
-            if (tab === "write") {
-                viewWrite.classList.remove("hidden");
-                viewWall.classList.add("hidden");
-                tabWrite.classList.add("bg-gold-500", "text-crimson-950", "shadow-md");
-                tabWrite.classList.remove("text-cream-100", "hover:bg-white/10");
-                tabWall.classList.remove("bg-gold-500", "text-crimson-950", "shadow-md");
-                tabWall.classList.add("text-cream-100", "hover:bg-white/10");
-            } else {
-                viewWall.classList.remove("hidden");
-                viewWrite.classList.add("hidden");
-                tabWall.classList.add("bg-gold-500", "text-crimson-950", "shadow-md");
-                tabWall.classList.remove("text-cream-100", "hover:bg-white/10");
-                tabWrite.classList.remove("bg-gold-500", "text-crimson-950", "shadow-md");
-                tabWrite.classList.add("text-cream-100", "hover:bg-white/10");
-            }
-        }
-
-        tabWrite.addEventListener("click", () => switchTab("write"));
-        tabWall.addEventListener("click", () => switchTab("wall"));
-        document.getElementById("empty-write-btn").addEventListener("click", () => switchTab("write"));
-
-        // Selector de sellos
-        document.querySelectorAll(".stamp-option").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".stamp-option").forEach(b => {
-                    b.classList.remove("border-gold-500", "bg-gold-300/30");
-                    b.classList.add("border-cream-200", "bg-white");
-                });
-                btn.classList.remove("border-cream-200", "bg-white");
-                btn.classList.add("border-gold-500", "bg-gold-300/30");
-                selectedStamp = btn.dataset.stamp;
-            });
+    // Enviar deseo a Firebase
+    document.getElementById("submitWishBtn").onclick = async () => {
+      const name = document.getElementById("senderName").value.trim();
+      const message = document.getElementById("senderMsg").value.trim();
+      if (!name || !message) {
+        showToast("Escribe tu nombre y tu buen deseo");
+        return;
+      }
+      const btn = document.getElementById("submitWishBtn");
+      btn.disabled = true;
+      btn.textContent = "Colgando...";
+      try {
+        await addDoc(collection(db, "deseos"), {
+          name,
+          message,
+          color: selectedColor,
+          photo: photoBase64 || "",
+          clientId,
+          createdAt: serverTimestamp()
         });
+        document.getElementById("senderName").value = "";
+        document.getElementById("senderMsg").value = "";
+        document.getElementById("senderPhoto").value = "";
+        document.getElementById("photoPreview").style.display = "none";
+        photoBase64 = "";
+        closeModal("sendModal");
+        showToast("¡Tu adorno ya está en el árbol! 🎄");
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo guardar. Revisa las reglas de Firestore.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Colgar en el árbol";
+      }
+    };
 
-        // Botón Compartir Enlace (Web Share API o fallback de portapapeles)
-        document.getElementById("share-btn").addEventListener("click", async () => {
-            const shareData = {
-                title: "Carta Navideña de Getsemani",
-                text: "¡Déjame un deseo bonito en mi Carta Navideña! 🎄✨",
-                url: window.location.href
-            };
+    // Inicio de sesión de Getsemaní
+    document.getElementById("ownerLoginBtn").onclick = () => {
+      const pass = document.getElementById("ownerPass").value.trim();
+      if (pass === OWNER_KEY) {
+        isOwnerUnlocked = true;
+        sessionStorage.setItem("getsemani_owner", "1");
+        document.getElementById("ownerPass").value = "";
+        renderOwnerView();
+      } else {
+        showToast("Clave incorrecta");
+      }
+    };
 
-            if (navigator.share) {
-                try {
-                    await navigator.share(shareData);
-                    return;
-                } catch (e) {
-                    // Si el usuario cancela o no está disponible, se copia el enlace
-                }
-            }
-
-            const tempInput = document.createElement("input");
-            tempInput.value = window.location.href;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand("copy");
-                showToast("¡Enlace copiado! Compártelo por WhatsApp o TikTok", "🎄");
-            } catch (e) {
-                showToast("Copia el enlace desde la barra de tu navegador", "🔗");
-            }
-            document.body.removeChild(tempInput);
-        });
-
-        // Filtros
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.classList.remove("bg-gold-500", "text-crimson-950");
-                    b.classList.add("bg-white/10", "text-cream-100");
-                });
-                btn.classList.remove("bg-white/10", "text-cream-100");
-                btn.classList.add("bg-gold-500", "text-crimson-950");
-                currentFilter = btn.dataset.filter;
-                renderWishes();
-            });
-        });
-
-        // Modo Anfitrión
-        document.getElementById("host-mode-toggle").addEventListener("change", (e) => {
-            hostMode = e.target.checked;
-            showToast(hostMode ? "Modo Anfitrión activado (puedes eliminar cartas)" : "Modo lectura estándar", hostMode ? "👑" : "👀");
-            renderWishes();
-        });
-
-        // Escapar HTML para seguridad
-        function escapeHtml(str) {
-            const div = document.createElement("div");
-            div.textContent = str || "";
-            return div.innerHTML;
-        }
-
-        // Formatear fecha desde Firestore Timestamp o número
-        function formatDate(creadoEn) {
-            if (!creadoEn) return "Reciente";
-            const date = typeof creadoEn.toDate === "function" ? creadoEn.toDate() : new Date(creadoEn);
-            return date.toLocaleDateString("es-VE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-        }
-
-        // Renderizar tarjetas de deseos
-        function renderWishes() {
-            const total = wishes.length;
-            const favCount = wishes.filter(w => Boolean(w.favorito)).length;
-
-            document.getElementById("total-count").textContent = total;
-            document.getElementById("count-all").textContent = total;
-            document.getElementById("count-fav").textContent = favCount;
-
-            const filtered = currentFilter === "fav"
-                ? wishes.filter(w => Boolean(w.favorito))
-                : wishes;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-
-            emptyState.classList.add("hidden");
-            grid.innerHTML = filtered.map(w => `
-                <article class="paper-card rounded-2xl p-5 border border-gold-500/40 hover:border-gold-500 transition shadow-lg flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-start justify-between mb-3">
-                            <div class="flex items-center space-x-3">
-                                <span class="text-3xl bg-cream-200/80 w-12 h-12 rounded-xl flex items-center justify-center border border-gold-500/35">${escapeHtml(w.sello || "🎄")}</span>
-                                <div>
-                                    <h3 class="font-serif font-bold text-lg text-crimson-800 leading-tight">${escapeHtml(w.nombre || "Anónimo")}</h3>
-                                    <span class="text-[11px] text-stone-400">${formatDate(w.creadoEn)}</span>
-                                </div>
-                            </div>
-                            <button type="button" data-fav-id="${w.id}" class="fav-btn text-xl p-1.5 rounded-full hover:bg-cream-200 transition transform active:scale-125" title="Marcar como favorito">
-                                ${w.favorito ? "❤️" : "🤍"}
-                            </button>
-                        </div>
-                        <p class="text-stone-700 text-sm leading-relaxed line-clamp-3 italic font-serif mb-4">
-                            "${escapeHtml(w.mensaje)}"
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-cream-200 text-xs">
-                        <div>
-                            ${hostMode ? `<button type="button" data-del-id="${w.id}" class="del-btn text-crimson-800 hover:underline font-bold">Eliminar</button>` : `<span class="text-pine-800/70 font-medium">✨ Postal navideña</span>`}
-                        </div>
-                        <button type="button" data-open-id="${w.id}" class="open-btn font-bold text-pine-800 hover:text-crimson-800 bg-cream-200/90 hover:bg-gold-300/70 px-3 py-1.5 rounded-lg transition">
-                            Abrir carta 💌
-                        </button>
-                    </div>
-                </article>
-            `).join("");
-
-            grid.querySelectorAll(".fav-btn").forEach(btn => {
-                btn.addEventListener("click", () => toggleFavorite(btn.dataset.favId));
-            });
-            grid.querySelectorAll(".open-btn").forEach(btn => {
-                btn.addEventListener("click", () => openLetterModal(btn.dataset.openId));
-            });
-            grid.querySelectorAll(".del-btn").forEach(btn => {
-                btn.addEventListener("click", () => requestDelete(btn.dataset.delId));
-            });
-        }
-
-        // Modal de lectura
-        const letterModal = document.getElementById("letter-modal");
-        function openLetterModal(id) {
-            const w = wishes.find(item => item.id === id);
-            if (!w) return;
-            activeModalWishId = id;
-            document.getElementById("modal-stamp").textContent = w.sello || "🎄";
-            document.getElementById("modal-name").textContent = w.nombre || "Anónimo";
-            document.getElementById("modal-message").textContent = w.mensaje || "";
-            document.getElementById("modal-date").textContent = formatDate(w.creadoEn);
-            document.getElementById("modal-like-icon").textContent = w.favorito ? "❤️" : "🤍";
-            document.getElementById("modal-like-text").textContent = w.favorito ? "Favorito" : "Me gusta";
-            letterModal.classList.remove("hidden");
-            letterModal.classList.add("flex");
-        }
-
-        function closeLetterModal() {
-            letterModal.classList.add("hidden");
-            letterModal.classList.remove("flex");
-            activeModalWishId = null;
-        }
-
-        document.getElementById("close-modal").addEventListener("click", closeLetterModal);
-        letterModal.addEventListener("click", (e) => {
-            if (e.target === letterModal) closeLetterModal();
-        });
-        document.getElementById("modal-like-btn").addEventListener("click", () => {
-            if (activeModalWishId) toggleFavorite(activeModalWishId);
-        });
-
-        // Modal de confirmación para eliminar
-        const deleteModal = document.getElementById("delete-modal");
-        function requestDelete(id) {
-            pendingDeleteId = id;
-            deleteModal.classList.remove("hidden");
-            deleteModal.classList.add("flex");
-        }
-        function closeDeleteModal() {
-            pendingDeleteId = null;
-            deleteModal.classList.add("hidden");
-            deleteModal.classList.remove("flex");
-        }
-
-        document.getElementById("cancel-delete-btn").addEventListener("click", closeDeleteModal);
-        deleteModal.addEventListener("click", (e) => {
-            if (e.target === deleteModal) closeDeleteModal();
-        });
-        document.getElementById("confirm-delete-btn").addEventListener("click", async () => {
-            if (!pendingDeleteId) return;
-            const idToDelete = pendingDeleteId;
-            closeDeleteModal();
-            try {
-                await deleteDoc(doc(db, "deseos", idToDelete));
-                if (activeModalWishId === idToDelete) closeLetterModal();
-                showToast("Carta eliminada del buzón", "🗑️");
-            } catch (err) {
-                handleFirestoreError(err);
-                showToast("No se pudo eliminar la carta", "⚠️");
-            }
-        });
-
-        // Alternar favorito
-        async function toggleFavorite(id) {
-            const w = wishes.find(item => item.id === id);
-            if (!w) return;
-            const nuevoValor = !Boolean(w.favorito);
-            try {
-                await updateDoc(doc(db, "deseos", id), { favorito: nuevoValor });
-                if (activeModalWishId === id) {
-                    document.getElementById("modal-like-icon").textContent = nuevoValor ? "❤️" : "🤍";
-                    document.getElementById("modal-like-text").textContent = nuevoValor ? "Favorito" : "Me gusta";
-                }
-            } catch (err) {
-                handleFirestoreError(err);
-                showToast("No se pudo actualizar favorito", "⚠️");
-            }
-        }
-
-        // Enviar nuevo deseo a Firestore
-        document.getElementById("wish-form").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const submitBtn = document.getElementById("submit-btn");
-            const nombre = document.getElementById("sender-name").value.trim();
-            const mensaje = document.getElementById("sender-message").value.trim();
-
-            if (!nombre || !mensaje) return;
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Enviando al buzón...</span><span>✨</span>';
-
-            try {
-                await addDoc(deseosRef, {
-                    nombre,
-                    mensaje,
-                    sello: selectedStamp,
-                    favorito: false,
-                    creadoEn: serverTimestamp()
-                });
-
-                errorBanner.classList.add("hidden");
-                launchSparkles(submitBtn);
-                document.getElementById("wish-form").reset();
-                showToast("¡Tu deseo fue enviado al buzón de Getsemani!", "🎉");
-                setTimeout(() => switchTab("wall"), 750);
-            } catch (err) {
-                handleFirestoreError(err);
-                showToast("Hubo un error al enviar tu carta", "⚠️");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Enviar deseo al buzón</span><span class="text-xl">✉️</span>';
-            }
-        });
-
-        // Escucha en tiempo real con onSnapshot ordenado por creadoEn desc
-        const q = query(deseosRef, orderBy("creadoEn", "desc"));
-        onSnapshot(q, (snapshot) => {
-            loadingState.classList.add("hidden");
-            errorBanner.classList.add("hidden");
-            connectionDot.className = "w-2 h-2 rounded-full bg-green-400 animate-pulse";
-            connectionText.textContent = "Buzón en vivo";
-
-            wishes = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderWishes();
-        }, (err) => {
-            handleFirestoreError(err);
-        });
-    </script>
+    // Escuchar deseos en tiempo real desde Firestore
+    const q = query(collection(db, "deseos"), orderBy("createdAt", "asc"));
+    onSnapshot(q, (snapshot) => {
+      allWishes = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      renderTree();
+      if (document.getElementById("ownerModal").classList.contains("open")) {
+        renderOwnerView();
+      }
+    }, (err) => {
+      console.error(err);
+      showToast("Error conectando con Firebase");
+    });
+  </script>
 </body>
 </html>
